@@ -96,7 +96,10 @@ def install(body_server):
                 camera = Camera(model, name, width=_RENDER_WIDTH, height=_RENDER_HEIGHT)
                 detach_context()
 
-            server = Camera757Server(path)
+            server = Camera757Server(
+                path, command_port=int(os.environ.get("MICRODUCK_VIDEO_COMMAND_PORT", "8800")),
+                source_port=int(os.environ.get("MICRODUCK_VIDEO_SOURCE_PORT", "1234")),
+            )
 
             def render():
                 active_camera = camera

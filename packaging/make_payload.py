@@ -17,12 +17,16 @@ def sources():
     for folder in ['bridge','scripts','patches','windows']:
         files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and not p.is_symlink())
     files += [ROOT/'scenes/maze.xml',ROOT/'scenes/grid-maze.xml',ROOT/'scenes/living-room.xml',ROOT/'upstream-revisions.json',ROOT/'README.md',*ROOT.glob('README.*.md'),ROOT/'docs/how-to.html',ROOT/'docs/desktop-console.html',ROOT/'docs/integration/desktop-console-todo.html',*ROOT.glob('docs/INSTALL.*.md')]
+    files.append(ROOT/'scenes/living-room-v2.xml')
+    files.extend(ROOT/'scenes/textures'/name for name in ('linen.png','plaster.png','parquet.png','walnut.png'))
     files += [ROOT / "THIRD_PARTY_NOTICES.md", ROOT / "licenses/Apache-2.0.txt"]
     return sorted(set(files))
 
 
 def content(path):
-    # Every allowlisted payload file is text. Never ship Windows CRLF to /bin/sh.
+    if path.suffix == '.png':
+        return path.read_bytes()
+    # Never ship Windows CRLF to /bin/sh.
     return path.read_bytes().replace(b'\r\n',b'\n')
 
 

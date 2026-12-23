@@ -38,15 +38,20 @@ BUILTIN_SCENES = {
     'maze': {'title': 'S 型迷宮 / S maze', 'path': Path('scenes/maze.xml')},
     'grid-maze': {'title': '九乘六格迷宮 / 9 × 6 Grid Maze', 'path': Path('scenes/grid-maze.xml')},
     'living-room': {'title': '客廳探索 / Living Room', 'path': Path('scenes/living-room.xml')},
+    'living-room-v2': {'title': '擬真客廳 II / Living Room II', 'path': Path('scenes/living-room-v2.xml')},
 }
+# The first living room stays available as a fixed comparison baseline.
+UPDATABLE_SCENES = {'grid-maze', 'living-room-v2'}
 
 
 def scenes(root):
     result = BUILTIN_SCENES.copy()
+    receipt = selected(root, 'scenes')
     result.update({
         item['id']: {'title': item['title'], 'path': Path(item['path'])}
-        for item in selected(root, 'scenes').get('items', [])
-        if item['id'] not in BUILTIN_SCENES and Path(item['path']).is_file()
+        for item in receipt.get('items', [])
+        if item['id'] != 'living-room-v2' or receipt.get('schema') == 2
+        if (item['id'] not in BUILTIN_SCENES or item['id'] in UPDATABLE_SCENES) and Path(item['path']).is_file()
     })
     return result
 
@@ -63,6 +68,8 @@ def scene_for_root(root, source, destination):
     scene = ET.parse(source)
     scene.getroot().find('include').set('file', str(base / 'scene_backlash.xml'))
     scene.getroot().find('compiler').set('meshdir', str(base / 'assets'))
+    for texture in scene.findall('asset/texture'):
+        texture.set('file', str((source.parent / texture.attrib['file']).resolve()))
     scene.write(destination, encoding='utf-8')
 
 

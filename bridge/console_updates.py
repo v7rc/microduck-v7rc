@@ -13,7 +13,8 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 import zipfile
 
-from console_content import BUILTIN_SCENES, content_root, selected
+from scene_pack import append_v2, TEXTURE
+from console_content import BUILTIN_SCENES, UPDATABLE_SCENES, content_root, selected
 from control_profile import BUNDLED, active_profile, load_profile
 
 REPO = 'v7rc/microduck-v7rc'
@@ -65,7 +66,8 @@ def candidates(root, version, releases):
         assets = {asset['name']: asset for asset in release.get('assets', []) if asset.get('state') == 'uploaded'}
         names = {
             'program': f'MicroduckV7RC-{tag.removeprefix("v")}-{platform_suffix()}',
-            'scenes': 'microduck-scenes.zip',
+            'scenes': ('microduck-scenes-v2.zip' if 'microduck-scenes-v2.zip' in assets
+                       else 'microduck-scenes.zip'),
             'model': 'velstand.onnx',
             'control': 'control-profile.json',
         }
@@ -117,25 +119,36 @@ def install_scenes(root, archive, stage):
         if len({e.filename for e in entries}) != len(entries):
             raise ValueError('Duplicate entries in scene pack')
         manifest = json.loads(bundle.read('scenes.json'))
-        if manifest.get('schema') != 1 or not 1 <= len(manifest['scenes']) <= 50:
+        schema = manifest.get('schema')
+        if type(schema) is not int or schema not in (1, 2) or not 1 <= len(manifest['scenes']) <= 50:
             raise ValueError('Unsupported scene pack')
-        identifiers = set(BUILTIN_SCENES)
+        identifiers = set(BUILTIN_SCENES) - UPDATABLE_SCENES
+        if schema == 1:
+            identifiers.add('living-room-v2')
+        else:
+            for entry in entries:
+                if not (entry.filename == 'scenes.json' or TEXTURE.fullmatch(entry.filename)
+                        or (entry.filename.endswith('.xml') and IDENTIFIER.fullmatch(entry.filename[:-4]))):
+                    raise ValueError('Unsupported file in scene pack')
         for item in manifest['scenes']:
             identifier, title = item['id'], item['title']
             if not IDENTIFIER.fullmatch(identifier) or identifier in identifiers or not 1 <= len(title) <= 80:
                 raise ValueError('Invalid or duplicate scene')
             identifiers.add(identifier)
             fragment = ET.fromstring(bundle.read(f'{identifier}.xml'))
-            if fragment.tag != 'worldbody' or fragment.attrib or any(
+            if schema == 1 and (fragment.tag != 'worldbody' or fragment.attrib or any(
                 geom.tag != 'geom' or len(geom) or geom.get('type') not in {'box','sphere','cylinder','capsule','ellipsoid'}
                 or set(geom.attrib) - {'type','name','pos','size','quat','euler','rgba','contype','conaffinity','friction'}
                 for geom in fragment
-            ):
+            )):
                 raise ValueError('Scene pack accepts only primitive geoms inside worldbody')
             scene = ET.Element('mujoco', model=identifier)
             ET.SubElement(scene, 'include', file=str(base / 'scene_backlash.xml'))
             ET.SubElement(scene, 'compiler', meshdir=str(base / 'assets'))
-            scene.append(fragment)
+            if schema == 2:
+                append_v2(scene, fragment, bundle, stage)
+            else:
+                scene.append(fragment)
             name = identifier + '.xml'
             path = stage / name
             ET.ElementTree(scene).write(path, encoding='utf-8')
@@ -169,6 +182,8 @@ def install(root, kind, asset):
                 raise ValueError('Control profile schema is older than the bundled profile')
         else:
             items = install_scenes(root, payload, stage)
+            with zipfile.ZipFile(payload) as bundle:
+                receipt['schema'] = json.loads(bundle.read('scenes.json'))['schema']
             payload.unlink()
         # Publish the receipt only after all files have been validated.
         target = base / f"{kind}-{asset['version']}-{digest[:12]}"
