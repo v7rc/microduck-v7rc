@@ -13,7 +13,7 @@ from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 import zipfile
 
-from console_content import content_root, selected
+from console_content import BUILTIN_SCENES, content_root, selected
 from control_profile import BUNDLED, active_profile, load_profile
 
 REPO = 'v7rc/microduck-v7rc'
@@ -119,7 +119,7 @@ def install_scenes(root, archive, stage):
         manifest = json.loads(bundle.read('scenes.json'))
         if manifest.get('schema') != 1 or not 1 <= len(manifest['scenes']) <= 50:
             raise ValueError('Unsupported scene pack')
-        identifiers = {'free', 'maze'}
+        identifiers = set(BUILTIN_SCENES)
         for item in manifest['scenes']:
             identifier, title = item['id'], item['title']
             if not IDENTIFIER.fullmatch(identifier) or identifier in identifiers or not 1 <= len(title) <= 80:

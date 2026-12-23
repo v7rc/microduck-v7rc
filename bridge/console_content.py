@@ -33,15 +33,20 @@ def selected(root, kind):
     return read_json(content_root(root) / f'{kind}.json')
 
 
+BUILTIN_SCENES = {
+    'free': {'title': '自由練習 / Free practice', 'path': None},
+    'maze': {'title': 'S 型迷宮 / S maze', 'path': Path('scenes/maze.xml')},
+    'grid-maze': {'title': '九乘六格迷宮 / 9 × 6 Grid Maze', 'path': Path('scenes/grid-maze.xml')},
+    'living-room': {'title': '客廳探索 / Living Room', 'path': Path('scenes/living-room.xml')},
+}
+
+
 def scenes(root):
-    result = {
-        'free': {'title': '自由練習 / Free practice', 'path': None},
-        'maze': {'title': 'S 型迷宮 / S maze', 'path': Path('scenes/maze.xml')},
-    }
+    result = BUILTIN_SCENES.copy()
     result.update({
         item['id']: {'title': item['title'], 'path': Path(item['path'])}
         for item in selected(root, 'scenes').get('items', [])
-        if Path(item['path']).is_file()
+        if item['id'] not in BUILTIN_SCENES and Path(item['path']).is_file()
     })
     return result
 

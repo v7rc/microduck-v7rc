@@ -1,0 +1,387 @@
+<mujoco model="living-room">
+    <include file="../microduck_rl/src/mjlab_microduck/robot/microduck/scene_backlash.xml" />
+    <compiler meshdir="../microduck_rl/src/mjlab_microduck/robot/microduck/assets" />
+    <statistic center="1.55 0.95 0.26" extent="3" />
+    <worldbody>
+        <!-- 4 x 3 m. Spawn (0, 0), facing +X. Visual boards over the original contact plane. -->
+        <geom type="box" name="oak_seams" pos="1.55 0.95 0.000125" size="2.0 1.5 0.000125" rgba="0.52549 0.337255 0.223529 1" contype="0" conaffinity="0" />
+        <geom type="box" name="oak_0_0" pos="-0.119355 -0.475 0.000425" size="0.329645 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_0_0_0" pos="-0.225161 -0.46867 0.00065" size="0.152491 0.000757 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 -0.001702" />
+        <geom type="box" name="grain_0_0_1" pos="-0.033387 -0.461364 0.00065" size="0.179931 0.001159 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999976 0 0 0.00686" />
+        <geom type="box" name="oak_0_1" pos="0.686444 -0.475 0.000425" size="0.474153 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_0_1_0" pos="0.534395 -0.448585 0.00065" size="0.120395 0.001316 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999996 0 0 -0.002766" />
+        <geom type="box" name="grain_0_1_1" pos="0.809984 -0.483531 0.00065" size="0.160585 0.001014 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000867" />
+        <geom type="box" name="oak_0_2" pos="1.6959 -0.475 0.000425" size="0.533302 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_0_2_0" pos="1.524923 -0.489848 0.00065" size="0.269509 0.001101 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000867" />
+        <geom type="box" name="grain_0_2_1" pos="1.834818 -0.444096 0.00065" size="0.180749 0.001341 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999981 0 0 0.006224" />
+        <geom type="box" name="oak_0_3" pos="2.713845 -0.475 0.000425" size="0.482643 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_0_3_0" pos="2.559079 -0.522442 0.00065" size="0.224406 0.001008 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 0.004695" />
+        <geom type="box" name="grain_0_3_1" pos="2.839592 -0.522542 0.00065" size="0.276944 0.000727 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999996 0 0 0.002988" />
+        <geom type="box" name="oak_0_4" pos="3.373744 -0.475 0.000425" size="0.175256 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_0_4_0" pos="3.317342 -0.446187 0.00065" size="0.09448 0.001105 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 0.002623" />
+        <geom type="box" name="grain_0_4_1" pos="3.419571 -0.500214 0.00065" size="0.094471 0.000739 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000829" />
+        <geom type="box" name="oak_1_0" pos="-0.163129 -0.325 0.000425" size="0.285871 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_1_0_0" pos="-0.254928 -0.317285 0.00065" size="0.123085 0.001063 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 -0.001568" />
+        <geom type="box" name="grain_1_0_1" pos="-0.088543 -0.272533 0.00065" size="0.126848 0.000721 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999983 0 0 -0.005791" />
+        <geom type="box" name="oak_1_1" pos="0.804893 -0.325 0.000425" size="0.680151 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_1_1_0" pos="0.586925 -0.326723 0.00065" size="0.412823 0.001485 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000871" />
+        <geom type="box" name="grain_1_1_1" pos="0.981992 -0.331621 0.00065" size="0.417557 0.001047 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99999 0 0 0.004565" />
+        <geom type="box" name="oak_1_2" pos="1.981324 -0.325 0.000425" size="0.49428 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_1_2_0" pos="1.822834 -0.323674 0.00065" size="0.237898 0.000977 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99999 0 0 0.004528" />
+        <geom type="box" name="grain_1_2_1" pos="2.110097 -0.340862 0.00065" size="0.262942 0.001108 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999982 0 0 0.005988" />
+        <geom type="box" name="oak_1_3" pos="3.013302 -0.325 0.000425" size="0.535698 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_1_3_0" pos="2.841559 -0.27668 0.00065" size="0.315759 0.001138 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999977 0 0 0.006777" />
+        <geom type="box" name="grain_1_3_1" pos="3.152844 -0.286116 0.00065" size="0.248738 0.000711 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 -0.001025" />
+        <geom type="box" name="oak_2_0" pos="0.187037 -0.175 0.000425" size="0.636037 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_2_0_0" pos="-0.016815 -0.212286 0.00065" size="0.269991 0.000699 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999982 0 0 -0.006024" />
+        <geom type="box" name="grain_2_0_1" pos="0.352667 -0.14781 0.00065" size="0.293521 0.001027 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999983 0 0 -0.005879" />
+        <geom type="box" name="oak_2_1" pos="1.407834 -0.175 0.000425" size="0.582761 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_2_1_0" pos="1.221031 -0.21956 0.00065" size="0.160447 0.000521 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999976 0 0 -0.006874" />
+        <geom type="box" name="grain_2_1_1" pos="1.559612 -0.212621 0.00065" size="0.256454 0.000991 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999991 0 0 0.004246" />
+        <geom type="box" name="oak_2_2" pos="2.770797 -0.175 0.000425" size="0.778203 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_2_2_0" pos="2.521453 -0.180476 0.00065" size="0.358367 0.001195 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999988 0 0 -0.004873" />
+        <geom type="box" name="grain_2_2_1" pos="2.97339 -0.216233 0.00065" size="0.351478 0.001136 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999977 0 0 -0.0068" />
+        <geom type="box" name="oak_3_0" pos="0.011693 -0.025 0.000425" size="0.460693 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_3_0_0" pos="-0.136048 -0.076774 0.00065" size="0.13646 0.000589 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999978 0 0 -0.006692" />
+        <geom type="box" name="grain_3_0_1" pos="0.131734 -0.019353 0.00065" size="0.156271 0.001396 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000523" />
+        <geom type="box" name="oak_3_1" pos="1.083119 -0.025 0.000425" size="0.608732 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_3_1_0" pos="0.888005 -0.010959 0.00065" size="0.375698 0.000581 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000131" />
+        <geom type="box" name="grain_3_1_1" pos="1.24165 -0.01833 0.00065" size="0.367484 0.000913 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 -0.002194" />
+        <geom type="box" name="oak_3_2" pos="2.242041 -0.025 0.000425" size="0.548189 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_3_2_0" pos="2.0663 -0.013476 0.00065" size="0.150208 0.001008 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999982 0 0 0.006049" />
+        <geom type="box" name="grain_3_2_1" pos="2.38483 -0.006952 0.00065" size="0.229503 0.000518 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 0.004645" />
+        <geom type="box" name="oak_3_3" pos="3.170615 -0.025 0.000425" size="0.378385 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_3_3_0" pos="3.049212 0.008231 0.00065" size="0.135221 0.001205 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 3.6e-05" />
+        <geom type="box" name="grain_3_3_1" pos="3.269255 0.005084 0.00065" size="0.144284 0.000831 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000562" />
+        <geom type="box" name="oak_4_0" pos="-0.004954 0.125 0.000425" size="0.444046 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_4_0_0" pos="-0.147369 0.120217 0.00065" size="0.187095 0.000777 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000674" />
+        <geom type="box" name="grain_4_0_1" pos="0.110758 0.148043 0.00065" size="0.262543 0.001463 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 -0.004661" />
+        <geom type="box" name="oak_4_1" pos="1.081593 0.125 0.000425" size="0.640502 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_4_1_0" pos="0.876313 0.157073 0.00065" size="0.289082 0.000884 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999994 0 0 0.003336" />
+        <geom type="box" name="grain_4_1_1" pos="1.248384 0.078866 0.00065" size="0.284005 0.00109 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.00034" />
+        <geom type="box" name="oak_4_2" pos="2.380457 0.125 0.000425" size="0.656361 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_4_2_0" pos="2.170101 0.134258 0.00065" size="0.264572 0.001183 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999982 0 0 0.005975" />
+        <geom type="box" name="grain_4_2_1" pos="2.551371 0.152419 0.00065" size="0.186582 0.001439 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000186" />
+        <geom type="box" name="oak_4_3" pos="3.293909 0.125 0.000425" size="0.255091 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_4_3_0" pos="3.21196 0.129601 0.00065" size="0.098146 0.000609 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999979 0 0 0.006497" />
+        <geom type="box" name="grain_4_3_1" pos="3.360493 0.16687 0.00065" size="0.134517 0.000861 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 -0.002253" />
+        <geom type="box" name="oak_5_0" pos="0.129596 0.275 0.000425" size="0.578596 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_5_0_0" pos="-0.055875 0.290805 0.00065" size="0.202353 0.000711 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99999 0 0 -0.004362" />
+        <geom type="box" name="grain_5_0_1" pos="0.280291 0.316423 0.00065" size="0.320957 0.001457 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000821" />
+        <geom type="box" name="oak_5_1" pos="1.374239 0.275 0.000425" size="0.664047 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_5_1_0" pos="1.161424 0.318047 0.00065" size="0.179739 0.00108 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999972 0 0 -0.007491" />
+        <geom type="box" name="grain_5_1_1" pos="1.547151 0.265884 0.00065" size="0.278814 0.000938 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 0.00472" />
+        <geom type="box" name="oak_5_2" pos="2.577428 0.275 0.000425" size="0.537142 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_5_2_0" pos="2.405223 0.251763 0.00065" size="0.320387 0.000923 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -3.7e-05" />
+        <geom type="box" name="grain_5_2_1" pos="2.717345 0.328739 0.00065" size="0.23476 0.001013 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999996 0 0 -0.002805" />
+        <geom type="box" name="oak_5_3" pos="3.332785 0.275 0.000425" size="0.216215 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_5_3_0" pos="3.263276 0.295422 0.00065" size="0.08479 0.001468 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001419" />
+        <geom type="box" name="grain_5_3_1" pos="3.389261 0.298221 0.00065" size="0.109747 0.001417 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 0.001755" />
+        <geom type="box" name="oak_6_0" pos="-0.202942 0.425 0.000425" size="0.246058 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_6_0_0" pos="-0.282001 0.410488 0.00065" size="0.065676 0.001113 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 -0.004778" />
+        <geom type="box" name="grain_6_0_1" pos="-0.138707 0.375196 0.00065" size="0.099336 0.000724 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999988 0 0 -0.004861" />
+        <geom type="box" name="oak_6_1" pos="0.66561 0.425 0.000425" size="0.620495 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_6_1_0" pos="0.466732 0.439685 0.00065" size="0.326286 0.00106 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999972 0 0 -0.007489" />
+        <geom type="box" name="grain_6_1_1" pos="0.827199 0.424921 0.00065" size="0.260031 0.000873 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999984 0 0 -0.005663" />
+        <geom type="box" name="oak_6_2" pos="1.860223 0.425 0.000425" size="0.572118 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_6_2_0" pos="1.676825 0.459161 0.00065" size="0.230636 0.00139 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999982 0 0 -0.005936" />
+        <geom type="box" name="grain_6_2_1" pos="2.009234 0.43884 0.00065" size="0.334887 0.000999 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000911" />
+        <geom type="box" name="oak_6_3" pos="2.991671 0.425 0.000425" size="0.557329 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_6_3_0" pos="2.813005 0.427893 0.00065" size="0.207217 0.001249 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99999 0 0 -0.00455" />
+        <geom type="box" name="grain_6_3_1" pos="3.136836 0.41286 0.00065" size="0.154991 0.001448 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999975 0 0 0.007075" />
+        <geom type="box" name="oak_7_0" pos="-0.128466 0.575 0.000425" size="0.320534 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_7_0_0" pos="-0.231357 0.528371 0.00065" size="0.138138 0.001474 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 -0.002143" />
+        <geom type="box" name="grain_7_0_1" pos="-0.044867 0.519509 0.00065" size="0.154703 0.000581 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999991 0 0 -0.004136" />
+        <geom type="box" name="oak_7_1" pos="0.825866 0.575 0.000425" size="0.631797 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_7_1_0" pos="0.623371 0.546406 0.00065" size="0.359077 0.001469 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 1e-06" />
+        <geom type="box" name="grain_7_1_1" pos="0.990393 0.529421 0.00065" size="0.289819 0.000787 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999988 0 0 -0.004841" />
+        <geom type="box" name="oak_7_2" pos="2.104077 0.575 0.000425" size="0.644414 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_7_2_0" pos="1.897544 0.588053 0.00065" size="0.163044 0.001373 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001636" />
+        <geom type="box" name="grain_7_2_1" pos="2.271884 0.589788 0.00065" size="0.293742 0.001301 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999983 0 0 -0.005899" />
+        <geom type="box" name="oak_7_3" pos="3.149745 0.575 0.000425" size="0.399255 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_7_3_0" pos="3.021664 0.528495 0.00065" size="0.225141 0.000683 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999986 0 0 -0.005374" />
+        <geom type="box" name="grain_7_3_1" pos="3.253812 0.535842 0.00065" size="0.12456 0.000593 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001337" />
+        <geom type="box" name="oak_8_0" pos="0.1282 0.725 0.000425" size="0.5772 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_8_0_0" pos="-0.056824 0.779489 0.00065" size="0.207634 0.001141 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999996 0 0 0.002686" />
+        <geom type="box" name="grain_8_0_1" pos="0.278531 0.706936 0.00065" size="0.163825 0.000814 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999976 0 0 -0.006963" />
+        <geom type="box" name="oak_8_1" pos="1.380108 0.725 0.000425" size="0.672709 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_8_1_0" pos="1.164521 0.779642 0.00065" size="0.40186 0.000591 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999996 0 0 -0.00271" />
+        <geom type="box" name="grain_8_1_1" pos="1.555272 0.750417 0.00065" size="0.402373 0.001416 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 9.3e-05" />
+        <geom type="box" name="oak_8_2" pos="2.669099 0.725 0.000425" size="0.614282 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_8_2_0" pos="2.472208 0.772283 0.00065" size="0.335374 0.001019 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 0.002068" />
+        <geom type="box" name="grain_8_2_1" pos="2.829072 0.717453 0.00065" size="0.247868 0.000991 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99999 0 0 -0.004578" />
+        <geom type="box" name="oak_8_3" pos="3.41719 0.725 0.000425" size="0.13181 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_8_3_0" pos="3.374691 0.776728 0.00065" size="0.077489 0.000939 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001242" />
+        <geom type="box" name="grain_8_3_1" pos="3.451721 0.677363 0.00065" size="0.049648 0.001239 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999978 0 0 -0.006615" />
+        <geom type="box" name="oak_9_0" pos="0.183057 0.875 0.000425" size="0.632057 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_9_0_0" pos="-0.019521 0.923842 0.00065" size="0.314937 0.000969 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999981 0 0 0.006217" />
+        <geom type="box" name="grain_9_0_1" pos="0.347652 0.877118 0.00065" size="0.32053 0.00062 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99998 0 0 0.006334" />
+        <geom type="box" name="oak_9_1" pos="1.339774 0.875 0.000425" size="0.522659 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_9_1_0" pos="1.172203 0.879711 0.00065" size="0.193926 0.000642 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999987 0 0 -0.005043" />
+        <geom type="box" name="grain_9_1_1" pos="1.475925 0.850111 0.00065" size="0.140014 0.001338 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001569" />
+        <geom type="box" name="oak_9_2" pos="2.349265 0.875 0.000425" size="0.484833 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_9_2_0" pos="2.193799 0.916617 0.00065" size="0.122591 0.000845 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 -0.004617" />
+        <geom type="box" name="grain_9_2_1" pos="2.475582 0.841377 0.00065" size="0.283612 0.000634 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999976 0 0 0.006965" />
+        <geom type="box" name="oak_9_3" pos="3.192549 0.875 0.000425" size="0.356451 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_9_3_0" pos="3.078165 0.912039 0.00065" size="0.129253 0.00117 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 -0.001173" />
+        <geom type="box" name="grain_9_3_1" pos="3.285486 0.86587 0.00065" size="0.144687 0.001257 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999976 0 0 0.006948" />
+        <geom type="box" name="oak_10_0" pos="-0.267983 1.025 0.000425" size="0.181017 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_10_0_0" pos="-0.326229 1.051165 0.00065" size="0.106916 0.00073 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 -0.001417" />
+        <geom type="box" name="grain_10_0_1" pos="-0.220659 1.068976 0.00065" size="0.071979 0.001266 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 -0.001997" />
+        <geom type="box" name="oak_10_1" pos="0.410768 1.025 0.000425" size="0.495735 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_10_1_0" pos="0.251813 1.080228 0.00065" size="0.283602 0.001499 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 0.001914" />
+        <geom type="box" name="grain_10_1_1" pos="0.539919 1.018063 0.00065" size="0.277904 0.001493 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999979 0 0 -0.006518" />
+        <geom type="box" name="oak_10_2" pos="1.498429 1.025 0.000425" size="0.589925 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_10_2_0" pos="1.309333 1.083282 0.00065" size="0.192493 0.001429 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.00041" />
+        <geom type="box" name="grain_10_2_1" pos="1.652069 0.989299 0.00065" size="0.14903 0.001105 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 0.004718" />
+        <geom type="box" name="oak_10_3" pos="2.625875 1.025 0.000425" size="0.535521 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_10_3_0" pos="2.454188 1.028812 0.00065" size="0.227632 0.001463 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 -0.002514" />
+        <geom type="box" name="grain_10_3_1" pos="2.76537 1.073534 0.00065" size="0.267731 0.001086 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 -0.002618" />
+        <geom type="box" name="oak_10_4" pos="3.356198 1.025 0.000425" size="0.192802 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_10_4_0" pos="3.294181 1.006678 0.00065" size="0.048987 0.000521 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99999 0 0 0.004376" />
+        <geom type="box" name="grain_10_4_1" pos="3.406586 1.037859 0.00065" size="0.107461 0.001344 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999985 0 0 0.005467" />
+        <geom type="box" name="oak_11_0" pos="-0.28837 1.175 0.000425" size="0.16063 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_11_0_0" pos="-0.340092 1.185401 0.00065" size="0.063339 0.001263 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 -0.004635" />
+        <geom type="box" name="grain_11_0_1" pos="-0.246346 1.230051 0.00065" size="0.096685 0.00143 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999983 0 0 0.005807" />
+        <geom type="box" name="oak_11_1" pos="0.473263 1.175 0.000425" size="0.599003 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_11_1_0" pos="0.281262 1.220627 0.00065" size="0.217498 0.001214 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999977 0 0 -0.006719" />
+        <geom type="box" name="grain_11_1_1" pos="0.629263 1.224183 0.00065" size="0.252878 0.001229 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 -0.002511" />
+        <geom type="box" name="oak_11_2" pos="1.570298 1.175 0.000425" size="0.496033 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_11_2_0" pos="1.411248 1.160073 0.00065" size="0.142322 0.000877 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999988 0 0 -0.004854" />
+        <geom type="box" name="grain_11_2_1" pos="1.699527 1.119516 0.00065" size="0.230023 0.001176 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 0.004681" />
+        <geom type="box" name="oak_11_3" pos="2.808666 1.175 0.000425" size="0.740334 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_11_3_0" pos="2.571439 1.182217 0.00065" size="0.209006 0.000923 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 -0.001256" />
+        <geom type="box" name="grain_11_3_1" pos="3.001413 1.165918 0.00065" size="0.386541 0.000654 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999994 0 0 0.003325" />
+        <geom type="box" name="oak_12_0" pos="0.170958 1.325 0.000425" size="0.619958 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_12_0_0" pos="-0.027749 1.329589 0.00065" size="0.363541 0.00096 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 0.002105" />
+        <geom type="box" name="grain_12_0_1" pos="0.332406 1.341683 0.00065" size="0.17249 0.00109 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999989 0 0 0.004697" />
+        <geom type="box" name="oak_12_1" pos="1.410918 1.325 0.000425" size="0.618003 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_12_1_0" pos="1.212837 1.373111 0.00065" size="0.186122 0.001019 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999984 0 0 -0.005591" />
+        <geom type="box" name="grain_12_1_1" pos="1.571859 1.366803 0.00065" size="0.371215 0.00107 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999984 0 0 0.005706" />
+        <geom type="box" name="oak_12_2" pos="2.639027 1.325 0.000425" size="0.608105 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_12_2_0" pos="2.444113 1.338271 0.00065" size="0.283203 0.000523 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999991 0 0 0.004228" />
+        <geom type="box" name="grain_12_2_1" pos="2.797394 1.336539 0.00065" size="0.282598 0.001133 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999986 0 0 -0.005312" />
+        <geom type="box" name="oak_12_3" pos="3.399066 1.325 0.000425" size="0.149934 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_12_3_0" pos="3.350767 1.283879 0.00065" size="0.088452 0.001117 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999982 0 0 0.005962" />
+        <geom type="box" name="grain_12_3_1" pos="3.438309 1.342747 0.00065" size="0.063457 0.001354 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999996 0 0 -0.002862" />
+        <geom type="box" name="oak_13_0" pos="0.075612 1.475 0.000425" size="0.524612 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_13_0_0" pos="-0.092584 1.487457 0.00065" size="0.133891 0.001309 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999979 0 0 0.006514" />
+        <geom type="box" name="grain_13_0_1" pos="0.212271 1.473508 0.00065" size="0.273769 0.000843 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000836" />
+        <geom type="box" name="oak_13_1" pos="1.272154 1.475 0.000425" size="0.669931 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_13_1_0" pos="1.057457 1.462548 0.00065" size="0.373221 0.000536 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999992 0 0 0.003945" />
+        <geom type="box" name="grain_13_1_1" pos="1.446596 1.447709 0.00065" size="0.283754 0.000601 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999984 0 0 0.00573" />
+        <geom type="box" name="oak_13_2" pos="2.579665 1.475 0.000425" size="0.63558 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_13_2_0" pos="2.375959 1.420006 0.00065" size="0.380043 0.001321 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 -0.002397" />
+        <geom type="box" name="grain_13_2_1" pos="2.745175 1.495972 0.00065" size="0.336123 0.000501 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 -0.002231" />
+        <geom type="box" name="oak_13_3" pos="3.383122 1.475 0.000425" size="0.165878 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_13_3_0" pos="3.329721 1.510033 0.00065" size="0.067178 0.001217 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999986 0 0 -0.005287" />
+        <geom type="box" name="grain_13_3_1" pos="3.42651 1.527283 0.00065" size="0.062143 0.001157 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99999 0 0 -0.004417" />
+        <geom type="box" name="oak_14_0" pos="0.179848 1.625 0.000425" size="0.628848 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_14_0_0" pos="-0.021704 1.676298 0.00065" size="0.302284 0.000731 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999995 0 0 -0.003268" />
+        <geom type="box" name="grain_14_0_1" pos="0.343608 1.683461 0.00065" size="0.264816 0.001266 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 -0.002386" />
+        <geom type="box" name="oak_14_1" pos="1.322933 1.625 0.000425" size="0.512238 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_14_1_0" pos="1.158697 1.608592 0.00065" size="0.298597 0.001421 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000969" />
+        <geom type="box" name="grain_14_1_1" pos="1.456375 1.592845 0.00065" size="0.288768 0.001283 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999988 0 0 0.004973" />
+        <geom type="box" name="oak_14_2" pos="2.389668 1.625 0.000425" size="0.552496 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_14_2_0" pos="2.212549 1.629935 0.00065" size="0.300325 0.000749 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999976 0 0 -0.006888" />
+        <geom type="box" name="grain_14_2_1" pos="2.533577 1.676659 0.00065" size="0.322101 0.000672 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001632" />
+        <geom type="box" name="oak_14_3" pos="3.246582 1.625 0.000425" size="0.302418 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_14_3_0" pos="3.149488 1.586094 0.00065" size="0.173889 0.000903 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999994 0 0 0.003423" />
+        <geom type="box" name="grain_14_3_1" pos="3.325471 1.572333 0.00065" size="0.112541 0.001413 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.99998 0 0 -0.00638" />
+        <geom type="box" name="oak_15_0" pos="-0.24381 1.775 0.000425" size="0.20519 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_15_0_0" pos="-0.309791 1.812949 0.00065" size="0.126717 0.00108 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999978 0 0 0.006677" />
+        <geom type="box" name="grain_15_0_1" pos="-0.1902 1.748296 0.00065" size="0.081262 0.000611 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 0.000794" />
+        <geom type="box" name="oak_15_1" pos="0.466688 1.775 0.000425" size="0.503308 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_15_1_0" pos="0.30531 1.79263 0.00065" size="0.168058 0.000751 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001629" />
+        <geom type="box" name="grain_15_1_1" pos="0.597808 1.798486 0.00065" size="0.185939 0.000538 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999975 0 0 0.007041" />
+        <geom type="box" name="oak_15_2" pos="1.496823 1.775 0.000425" size="0.524827 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_15_2_0" pos="1.328558 1.807189 0.00065" size="0.301219 0.001254 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999986 0 0 -0.005306" />
+        <geom type="box" name="grain_15_2_1" pos="1.633538 1.737603 0.00065" size="0.301582 0.00076 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999994 0 0 -0.00339" />
+        <geom type="box" name="oak_15_3" pos="2.569819 1.775 0.000425" size="0.546168 0.074 0.000175" rgba="0.666667 0.470588 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_15_3_0" pos="2.394725 1.806308 0.00065" size="0.191566 0.001497 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999991 0 0 -0.004244" />
+        <geom type="box" name="grain_15_3_1" pos="2.712082 1.796589 0.00065" size="0.237047 0.000882 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999974 0 0 -0.007151" />
+        <geom type="box" name="oak_15_4" pos="3.333494 1.775 0.000425" size="0.215506 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_15_4_0" pos="3.264211 1.733688 0.00065" size="0.125211 0.000801 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999991 0 0 -0.004195" />
+        <geom type="box" name="grain_15_4_1" pos="3.389785 1.764857 0.00065" size="0.06933 0.000714 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 0.002015" />
+        <geom type="box" name="oak_16_0" pos="0.032285 1.925 0.000425" size="0.481285 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_16_0_0" pos="-0.122046 1.876535 0.00065" size="0.297655 0.000809 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999998 0 0 -0.001891" />
+        <geom type="box" name="grain_16_0_1" pos="0.15768 1.880012 0.00065" size="0.244078 0.000955 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999992 0 0 0.004043" />
+        <geom type="box" name="oak_16_1" pos="1.149625 1.925 0.000425" size="0.634054 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_16_1_0" pos="0.946408 1.944389 0.00065" size="0.337347 0.001189 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000236" />
+        <geom type="box" name="grain_16_1_1" pos="1.314739 1.891834 0.00065" size="0.172712 0.000808 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999994 0 0 0.003461" />
+        <geom type="box" name="oak_16_2" pos="2.42313 1.925 0.000425" size="0.637451 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_16_2_0" pos="2.218826 1.89725 0.00065" size="0.299436 0.000576 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000642" />
+        <geom type="box" name="grain_16_2_1" pos="2.589127 1.89199 0.00065" size="0.280339 0.000783 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000954" />
+        <geom type="box" name="oak_16_3" pos="3.30579 1.925 0.000425" size="0.24321 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_16_3_0" pos="3.227643 1.946281 0.00065" size="0.12452 0.001379 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001056" />
+        <geom type="box" name="grain_16_3_1" pos="3.369285 1.890748 0.00065" size="0.112698 0.000677 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999992 0 0 -0.003911" />
+        <geom type="box" name="oak_17_0" pos="-0.269869 2.075 0.000425" size="0.179131 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_17_0_0" pos="-0.327511 2.087756 0.00065" size="0.078994 0.001399 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 0.001585" />
+        <geom type="box" name="grain_17_0_1" pos="-0.223035 2.102837 0.00065" size="0.064674 0.000699 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 -0.00235" />
+        <geom type="box" name="oak_17_1" pos="0.59713 2.075 0.000425" size="0.685868 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_17_1_0" pos="0.377333 2.120067 0.00065" size="0.257292 0.000674 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999991 0 0 0.004142" />
+        <geom type="box" name="grain_17_1_1" pos="0.775716 2.054678 0.00065" size="0.218683 0.001161 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -9.9e-05" />
+        <geom type="box" name="oak_17_2" pos="1.767619 2.075 0.000425" size="0.482621 0.074 0.000175" rgba="0.705882 0.494118 0.337255 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_17_2_0" pos="1.612861 2.125705 0.00065" size="0.201438 0.001122 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999991 0 0 0.004355" />
+        <geom type="box" name="grain_17_2_1" pos="1.893361 2.098146 0.00065" size="0.265847 0.001359 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999994 0 0 -0.003443" />
+        <geom type="box" name="oak_17_3" pos="2.90062 2.075 0.000425" size="0.64838 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_17_3_0" pos="2.692819 2.112769 0.00065" size="0.380088 0.00135 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 -0.001088" />
+        <geom type="box" name="grain_17_3_1" pos="3.069459 2.046141 0.00065" size="0.254261 0.00096 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999987 0 0 -0.005084" />
+        <geom type="box" name="oak_18_0" pos="-0.201543 2.225 0.000425" size="0.247457 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_18_0_0" pos="-0.281049 2.274982 0.00065" size="0.065449 0.00119 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000395" />
+        <geom type="box" name="grain_18_0_1" pos="-0.136944 2.207955 0.00065" size="0.120062 0.000774 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999999 0 0 -0.001263" />
+        <geom type="box" name="oak_18_1" pos="0.651664 2.225 0.000425" size="0.60375 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_18_1_0" pos="0.458144 2.219584 0.00065" size="0.163025 0.001412 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999995 0 0 0.003315" />
+        <geom type="box" name="grain_18_1_1" pos="0.808899 2.252616 0.00065" size="0.241227 0.000687 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999977 0 0 -0.006811" />
+        <geom type="box" name="oak_18_2" pos="1.896225 2.225 0.000425" size="0.638812 0.074 0.000175" rgba="0.65098 0.454902 0.290196 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_18_2_0" pos="1.691486 2.227817 0.00065" size="0.292022 0.001499 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="1.0 0 0 -0.000775" />
+        <geom type="box" name="grain_18_2_1" pos="2.062577 2.223288 0.00065" size="0.29937 0.001477 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999972 0 0 0.007435" />
+        <geom type="box" name="oak_18_3" pos="3.043019 2.225 0.000425" size="0.505981 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_18_3_0" pos="2.880785 2.198522 0.00065" size="0.186492 0.001057 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999997 0 0 0.002629" />
+        <geom type="box" name="grain_18_3_1" pos="3.174834 2.224183 0.00065" size="0.276977 0.000775 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999993 0 0 -0.003669" />
+        <geom type="box" name="oak_19_0" pos="-0.035326 2.375 0.000425" size="0.413674 0.074 0.000175" rgba="0.658824 0.45098 0.298039 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_19_0_0" pos="-0.168022 2.405815 0.00065" size="0.142676 0.001449 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999975 0 0 -0.00701" />
+        <geom type="box" name="grain_19_0_1" pos="0.072489 2.332272 0.00065" size="0.209377 0.001381 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999995 0 0 0.003189" />
+        <geom type="box" name="oak_19_1" pos="0.964084 2.375 0.000425" size="0.583736 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_19_1_0" pos="0.776968 2.418664 0.00065" size="0.164524 0.001228 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999994 0 0 0.003572" />
+        <geom type="box" name="grain_19_1_1" pos="1.116115 2.393366 0.00065" size="0.35218 0.001485 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999976 0 0 0.006856" />
+        <geom type="box" name="oak_19_2" pos="2.04687 2.375 0.000425" size="0.49705 0.074 0.000175" rgba="0.592157 0.396078 0.262745 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_19_2_0" pos="1.887494 2.377185 0.00065" size="0.17574 0.001498 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999993 0 0 0.003727" />
+        <geom type="box" name="grain_19_2_1" pos="2.176363 2.325291 0.00065" size="0.158467 0.000556 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999992 0 0 0.004098" />
+        <geom type="box" name="oak_19_3" pos="3.04746 2.375 0.000425" size="0.50154 0.074 0.000175" rgba="0.67451 0.47451 0.313725 1" contype="0" conaffinity="0" />
+        <geom type="box" name="grain_19_3_0" pos="2.886647 2.411603 0.00065" size="0.239416 0.000603 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999976 0 0 -0.00687" />
+        <geom type="box" name="grain_19_3_1" pos="3.17812 2.353827 0.00065" size="0.141705 0.000776 5e-05" rgba="0.588235 0.392157 0.247059 1" contype="0" conaffinity="0" quat="0.999995 0 0 -0.003023" />
+        <!-- Cutaway front edge, rear wall and casement window -->
+        <geom type="box" name="back" pos="1.55 2.48 0.875" size="2.06 0.03 0.875" rgba="0.921569 0.858824 0.780392 1" contype="3" conaffinity="3" />
+        <geom type="box" name="left" pos="-0.48 0.95 0.875" size="0.03 1.5 0.875" rgba="0.921569 0.858824 0.780392 1" contype="3" conaffinity="3" />
+        <geom type="box" name="front_sill" pos="1.55 -0.58 0.0525" size="2.06 0.03 0.0525" rgba="0.921569 0.858824 0.780392 1" contype="3" conaffinity="3" />
+        <geom type="box" name="skirting" pos="1.55 2.44 0.0425" size="2.0 0.01 0.0425" rgba="1.0 0.937255 0.866667 1" contype="3" conaffinity="3" />
+        <geom type="box" name="left_trim" pos="-0.44 0.95 0.0425" size="0.01 1.5 0.0425" rgba="1.0 0.937255 0.866667 1" contype="3" conaffinity="3" />
+        <geom type="box" name="wall_0" pos="3.58 -0.325 0.875" size="0.03 0.225 0.875" rgba="0.921569 0.858824 0.780392 1" contype="3" conaffinity="3" />
+        <geom type="box" name="wall_1" pos="3.58 2.225 0.875" size="0.03 0.225 0.875" rgba="0.921569 0.858824 0.780392 1" contype="3" conaffinity="3" />
+        <geom type="box" name="glass" pos="3.59 0.95 0.875" size="0.01 1.05 0.875" rgba="0.752941 0.854902 0.854902 1" contype="3" conaffinity="3" />
+        <geom type="box" name="mullion_0" pos="3.55 -0.1 0.875" size="0.0225 0.02 0.875" rgba="0.337255 0.27451 0.211765 1" contype="3" conaffinity="3" />
+        <geom type="box" name="mullion_1" pos="3.55 0.6 0.875" size="0.0225 0.02 0.875" rgba="0.337255 0.27451 0.211765 1" contype="3" conaffinity="3" />
+        <geom type="box" name="mullion_2" pos="3.55 1.3 0.875" size="0.0225 0.02 0.875" rgba="0.337255 0.27451 0.211765 1" contype="3" conaffinity="3" />
+        <geom type="box" name="mullion_3" pos="3.55 2 0.875" size="0.0225 0.02 0.875" rgba="0.337255 0.27451 0.211765 1" contype="3" conaffinity="3" />
+        <geom type="box" name="rail_0" pos="3.55 0.95 0.025" size="0.025 1.07 0.025" rgba="0.337255 0.27451 0.211765 1" contype="3" conaffinity="3" />
+        <geom type="box" name="rail_1" pos="3.55 0.95 0.805" size="0.025 1.07 0.025" rgba="0.337255 0.27451 0.211765 1" contype="3" conaffinity="3" />
+        <geom type="box" name="rail_2" pos="3.55 0.95 1.725" size="0.025 1.07 0.025" rgba="0.337255 0.27451 0.211765 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_0_0" pos="3.45 -0.22 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_0_1" pos="3.45 1.85 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_1_0" pos="3.418 -0.154 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_1_1" pos="3.418 1.916 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_2_0" pos="3.45 -0.088 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_2_1" pos="3.45 1.982 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_3_0" pos="3.418 -0.022 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_3_1" pos="3.418 2.048 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_4_0" pos="3.45 0.044 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_4_1" pos="3.45 2.114 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_5_0" pos="3.418 0.11 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="curtain_5_1" pos="3.418 2.18 0.875" size="0.049 0.85" rgba="0.964706 0.894118 0.788235 1" contype="3" conaffinity="3" />
+        <!-- Two seats with piped edges, walnut feet and separate back cushions -->
+        <geom type="cylinder" name="foot_0_0" pos="0.54 1.75 0.0675" size="0.034 0.0675" rgba="0.52549 0.32549 0.180392 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="foot_0_1" pos="0.54 2.28 0.0675" size="0.034 0.0675" rgba="0.52549 0.32549 0.180392 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="foot_1_0" pos="2.16 1.75 0.0675" size="0.034 0.0675" rgba="0.52549 0.32549 0.180392 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="foot_1_1" pos="2.16 2.28 0.0675" size="0.034 0.0675" rgba="0.52549 0.32549 0.180392 1" contype="3" conaffinity="3" />
+        <geom type="box" name="sofa_base" pos="1.35 2.035 0.21" size="0.93 0.385 0.08" rgba="0.45098 0.505882 0.364706 1" contype="3" conaffinity="3" />
+        <geom type="box" name="cushion_0" pos="0.925 1.96 0.3595" size="0.421 0.31 0.0695" rgba="0.509804 0.54902 0.407843 1" contype="3" conaffinity="3" />
+        <geom type="box" name="welt_0" pos="0.925 1.96 0.408" size="0.423 0.312 0.003" rgba="0.529412 0.576471 0.403922 1" contype="0" conaffinity="0" />
+        <geom type="box" name="backrest_0" pos="0.925 2.31 0.585" size="0.422 0.1 0.295" rgba="0.537255 0.588235 0.431373 1" contype="3" conaffinity="3" />
+        <geom type="box" name="arm_0" pos="0.43 2.035 0.3625" size="0.07 0.385 0.2275" rgba="0.505882 0.564706 0.407843 1" contype="3" conaffinity="3" />
+        <geom type="box" name="cap_0" pos="0.43 2.035 0.5975" size="0.07 0.385 0.0075" rgba="0.619608 0.658824 0.486275 1" contype="3" conaffinity="3" />
+        <geom type="box" name="cushion_1" pos="1.775 1.96 0.3595" size="0.421 0.31 0.0695" rgba="0.509804 0.54902 0.407843 1" contype="3" conaffinity="3" />
+        <geom type="box" name="welt_1" pos="1.775 1.96 0.408" size="0.423 0.312 0.003" rgba="0.529412 0.576471 0.403922 1" contype="0" conaffinity="0" />
+        <geom type="box" name="backrest_1" pos="1.775 2.31 0.585" size="0.422 0.1 0.295" rgba="0.537255 0.588235 0.431373 1" contype="3" conaffinity="3" />
+        <geom type="box" name="arm_1" pos="2.27 2.035 0.3625" size="0.07 0.385 0.2275" rgba="0.505882 0.564706 0.407843 1" contype="3" conaffinity="3" />
+        <geom type="box" name="cap_1" pos="2.27 2.035 0.5975" size="0.07 0.385 0.0075" rgba="0.619608 0.658824 0.486275 1" contype="3" conaffinity="3" />
+        <!-- Coffee table. 670 mm clear to the sofa. Open below the apron. -->
+        <geom type="box" name="tabletop" pos="1.88 0.7 0.408" size="0.54 0.28 0.018" rgba="0.713725 0.482353 0.278431 1" contype="3" conaffinity="3" />
+        <geom type="box" name="maple" pos="1.88 0.7 0.43" size="0.54 0.28 0.004" rgba="0.572549 0.376471 0.227451 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="leg_0_0" pos="1.41 0.49 0.195" size="0.026 0.195" rgba="0.639216 0.411765 0.215686 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="leg_0_1" pos="1.41 0.91 0.195" size="0.026 0.195" rgba="0.639216 0.411765 0.215686 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="leg_1_0" pos="2.35 0.49 0.195" size="0.026 0.195" rgba="0.639216 0.411765 0.215686 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="leg_1_1" pos="2.35 0.91 0.195" size="0.026 0.195" rgba="0.639216 0.411765 0.215686 1" contype="3" conaffinity="3" />
+        <geom type="box" name="apron_0" pos="1.88 0.49 0.37" size="0.47 0.0205 0.02" rgba="0.607843 0.372549 0.2 1" contype="3" conaffinity="3" />
+        <geom type="box" name="apron_1" pos="1.88 0.91 0.37" size="0.47 0.0205 0.02" rgba="0.607843 0.372549 0.2 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="lamp_base" pos="2.98 2.03 0.0175" size="0.155 0.0175" rgba="0.286275 0.211765 0.168627 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="lamp" pos="2.98 2.03 0.74" size="0.016 0.705" rgba="0.278431 0.207843 0.172549 1" contype="3" conaffinity="3" />
+        <geom type="cylinder" name="shade_0" pos="2.98 2.03 1.2955" size="0.203 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_1" pos="2.98 2.03 1.3265" size="0.199 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_2" pos="2.98 2.03 1.3575" size="0.195 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_3" pos="2.98 2.03 1.3885" size="0.191 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_4" pos="2.98 2.03 1.4195" size="0.187 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_5" pos="2.98 2.03 1.4505" size="0.183 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_6" pos="2.98 2.03 1.4815" size="0.179 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_7" pos="2.98 2.03 1.5125" size="0.175 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_8" pos="2.98 2.03 1.5435" size="0.171 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <geom type="cylinder" name="shade_9" pos="2.98 2.03 1.5745" size="0.167 0.0155" rgba="0.980392 0.717647 0.392157 1" contype="0" conaffinity="0" />
+        <!-- Fixed landmarks for repeatable visual navigation -->
+        <geom type="sphere" name="ball_0" pos="0.21 1.13 0.05" size="0.05" rgba="0.858824 0.219608 0.196078 1" contype="3" conaffinity="3" />
+        <geom type="sphere" name="ball_1" pos="1.64 0.035 0.05" size="0.05" rgba="0.196078 0.470588 0.721569 1" contype="3" conaffinity="3" />
+        <geom type="sphere" name="ball_2" pos="2.99 0.95 0.05" size="0.05" rgba="1.0 0.729412 0.066667 1" contype="3" conaffinity="3" />
+        <geom type="box" name="block_0" pos="0.48 0.47 0.042" size="0.042 0.042 0.042" rgba="0.145098 0.407843 0.678431 1" contype="3" conaffinity="3" quat="0.998201 0 0 0.059964" />
+        <geom type="box" name="block_1" pos="0.64 0.47 0.042" size="0.042 0.042 0.042" rgba="1.0 0.74902 0.137255 1" contype="3" conaffinity="3" quat="0.999688 0 0 -0.024997" />
+        <geom type="box" name="book_0" pos="2.55 -0.01 0.004" size="0.0875 0.119 0.004" rgba="0.270588 0.388235 0.25098 1" contype="3" conaffinity="3" quat="0.972514 0 0 -0.232843" />
+        <geom type="box" name="paper_0" pos="2.55 -0.01 0.02" size="0.083 0.1135 0.012" rgba="1.0 0.941176 0.8 1" contype="3" conaffinity="3" quat="0.972514 0 0 -0.232843" />
+        <geom type="box" name="cover_0" pos="2.55 -0.01 0.035" size="0.0875 0.119 0.003" rgba="0.270588 0.388235 0.25098 1" contype="3" conaffinity="3" quat="0.972514 0 0 -0.232843" />
+        <geom type="box" name="book_1" pos="3.05 0.14 0.004" size="0.0875 0.119 0.004" rgba="0.203922 0.301961 0.45098 1" contype="3" conaffinity="3" quat="0.985585 0 0 -0.169182" />
+        <geom type="box" name="paper_1" pos="3.05 0.14 0.02" size="0.083 0.1135 0.012" rgba="1.0 0.941176 0.8 1" contype="3" conaffinity="3" quat="0.985585 0 0 -0.169182" />
+        <geom type="box" name="cover_1" pos="3.05 0.14 0.035" size="0.0875 0.119 0.003" rgba="0.203922 0.301961 0.45098 1" contype="3" conaffinity="3" quat="0.985585 0 0 -0.169182" />
+        <geom type="box" name="book_2" pos="2.94 -0.33 0.004" size="0.0875 0.119 0.004" rgba="0.662745 0.25098 0.207843 1" contype="3" conaffinity="3" quat="0.990216 0 0 -0.139543" />
+        <geom type="box" name="paper_2" pos="2.94 -0.33 0.02" size="0.083 0.1135 0.012" rgba="1.0 0.941176 0.8 1" contype="3" conaffinity="3" quat="0.990216 0 0 -0.139543" />
+        <geom type="box" name="cover_2" pos="2.94 -0.33 0.035" size="0.0875 0.119 0.003" rgba="0.662745 0.25098 0.207843 1" contype="3" conaffinity="3" quat="0.990216 0 0 -0.139543" />
+        <geom type="box" name="book_3" pos="2.21 -0.32 0.004" size="0.1785 0.119 0.004" rgba="0.160784 0.243137 0.337255 1" contype="3" conaffinity="3" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="paper_3" pos="2.21 -0.32 0.02" size="0.174 0.1135 0.012" rgba="1.0 0.941176 0.8 1" contype="3" conaffinity="3" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_0" pos="2.137987 -0.219366 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_1" pos="2.134942 -0.237107 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_2" pos="2.131897 -0.254847 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_3" pos="2.128852 -0.272588 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_4" pos="2.125806 -0.290328 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_5" pos="2.122761 -0.308069 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_6" pos="2.119716 -0.325809 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_7" pos="2.11667 -0.34355 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_8" pos="2.113625 -0.36129 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_-1_9" pos="2.11058 -0.379031 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_0" pos="2.31145 -0.249142 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_1" pos="2.308405 -0.266883 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_2" pos="2.30536 -0.284623 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_3" pos="2.302314 -0.302364 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_4" pos="2.299269 -0.320104 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_5" pos="2.296224 -0.337845 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_6" pos="2.293179 -0.355585 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_7" pos="2.290133 -0.373326 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_8" pos="2.287088 -0.391066 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <geom type="box" name="print_1_9" pos="2.284043 -0.408807 0.0323" size="0.058 0.001 0.0003" rgba="0.666667 0.564706 0.454902 1" contype="0" conaffinity="0" quat="0.99639 0 0 -0.084898" />
+        <!-- Closed scissors, two loop handles and steel blades -->
+        <geom type="box" name="grip_-1_0" pos="0.488 -0.286 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.707107 0 0 0.707107" />
+        <geom type="box" name="grip_-1_1" pos="0.482909 -0.274 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.403293 0 0 0.915071" />
+        <geom type="box" name="grip_-1_2" pos="0.469 -0.265215 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.17394 0 0 0.984756" />
+        <geom type="box" name="grip_-1_3" pos="0.45 -0.262 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.0 0 0 1.0" />
+        <geom type="box" name="grip_-1_4" pos="0.431 -0.265215 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.17394 0 0 -0.984756" />
+        <geom type="box" name="grip_-1_5" pos="0.417091 -0.274 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.403293 0 0 -0.915071" />
+        <geom type="box" name="grip_-1_6" pos="0.412 -0.286 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.707107 0 0 -0.707107" />
+        <geom type="box" name="grip_-1_7" pos="0.417091 -0.298 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.915071 0 0 -0.403293" />
+        <geom type="box" name="grip_-1_8" pos="0.431 -0.306785 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.984756 0 0 -0.17394" />
+        <geom type="box" name="grip_-1_9" pos="0.45 -0.31 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="1.0 0 0 -0.0" />
+        <geom type="box" name="grip_-1_10" pos="0.469 -0.306785 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.984756 0 0 0.17394" />
+        <geom type="box" name="grip_-1_11" pos="0.482909 -0.298 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.915071 0 0 0.403293" />
+        <geom type="box" name="shank_-1" pos="0.501 -0.267 0.006" size="0.0275 0.007 0.005" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.971338 0 0 0.237703" />
+        <geom type="box" name="blade_-1" pos="0.58 -0.259 0.0055" size="0.062 0.006 0.0035" rgba="0.654902 0.701961 0.72549 1" contype="3" conaffinity="3" quat="0.999747 0 0 -0.022498" />
+        <geom type="box" name="grip_1_0" pos="0.488 -0.224 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.707107 0 0 0.707107" />
+        <geom type="box" name="grip_1_1" pos="0.482909 -0.212 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.403293 0 0 0.915071" />
+        <geom type="box" name="grip_1_2" pos="0.469 -0.203215 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.17394 0 0 0.984756" />
+        <geom type="box" name="grip_1_3" pos="0.45 -0.2 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.0 0 0 1.0" />
+        <geom type="box" name="grip_1_4" pos="0.431 -0.203215 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.17394 0 0 -0.984756" />
+        <geom type="box" name="grip_1_5" pos="0.417091 -0.212 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.403293 0 0 -0.915071" />
+        <geom type="box" name="grip_1_6" pos="0.412 -0.224 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.707107 0 0 -0.707107" />
+        <geom type="box" name="grip_1_7" pos="0.417091 -0.236 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.915071 0 0 -0.403293" />
+        <geom type="box" name="grip_1_8" pos="0.431 -0.244785 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.984756 0 0 -0.17394" />
+        <geom type="box" name="grip_1_9" pos="0.45 -0.248 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="1.0 0 0 -0.0" />
+        <geom type="box" name="grip_1_10" pos="0.469 -0.244785 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.984756 0 0 0.17394" />
+        <geom type="box" name="grip_1_11" pos="0.482909 -0.236 0.007" size="0.0105 0.005 0.006" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.915071 0 0 0.403293" />
+        <geom type="box" name="shank_1" pos="0.501 -0.243 0.006" size="0.0275 0.007 0.005" rgba="0.737255 0.160784 0.168627 1" contype="3" conaffinity="3" quat="0.971338 0 0 -0.237703" />
+        <geom type="box" name="blade_1" pos="0.58 -0.251 0.0055" size="0.062 0.006 0.0035" rgba="0.654902 0.701961 0.72549 1" contype="3" conaffinity="3" quat="0.999747 0 0 0.022498" />
+        <geom type="cylinder" name="pivot" pos="0.528 -0.255 0.0105" size="0.009 0.0025" rgba="0.317647 0.301961 0.290196 1" contype="3" conaffinity="3" />
+    </worldbody>
+</mujoco>
