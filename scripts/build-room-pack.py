@@ -32,4 +32,4 @@ def build(output):
 
 
 if __name__ == "__main__":
-    build(ROOT / "dist/living-room-v2/microduck-scenes-v2.zip")
+    build(ROOT / "dist/living-room-v2/microduck-scenes-merge.zip")

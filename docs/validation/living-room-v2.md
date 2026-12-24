@@ -4,13 +4,13 @@
 
 ## 建立場景包
 
-在整合 Repo 根目錄執行 `python3 scripts/build-room-pack.py`，輸出 `dist/living-room-v2/microduck-scenes-v2.zip` 和 SHA256 旁檔。安裝版 preview.11 的更新程式只懂 Schema 1，發布 Schema 2 包前須先部署新版控制台。本機 preview.11 可透過預先展開、使用絕對貼圖路徑的場景比較兩版。
+在整合 Repo 根目錄執行 `python3 scripts/build-room-pack.py`，輸出 `dist/living-room-v2/microduck-scenes-merge.zip` 和 SHA256 旁檔。安裝版 preview.11 的更新程式只懂 Schema 1，發布 Schema 2 包前須先部署新版控制台。本機 preview.11 可透過預先展開、使用絕對貼圖路徑的場景比較兩版。
 
 - ZIP 根目錄放 `scenes.json`、每個場景的 `<id>.xml` 及共用的 `textures/*.png`。上限 51 個檔案及 8 MiB 解壓後大小。
 - 清單範例為 `{"schema":2,"scenes":[{"id":"living-room-v2","title":"擬真客廳 II / Living Room II"}]}`。
 - XML 根節點為 `scene`，內含一個 `asset` 和一個 `worldbody`。程式負責加入機器人及編譯器設定。場景不能載入任意路徑、外部 OBJ、外掛或其他 XML。
 - 每個場景最多 64 個資產、8 張 RGB/RGBA PNG（每邊最多 2048 像素）、800 個世界物件，其中最多 4 個光源。三角網格直接寫入 `mesh` 的 `vertex` 與 `face`，每個網格上限 10,000 頂點與 20,000 三角面。網格 geom 的兩個碰撞遮罩都設成 0。完整屬性清單見 `bridge/scene_pack.py`。
-- 打包來源為 `scenes/living-room-v2.xml` 及 `scenes/textures/`。材質為程序生成，無外部素材。保留 Schema 1 的純幾何場景載入。場景更新以整包為單位替換已下載清單，內建第一版仍保留。
+- 打包來源為 `scenes/living-room-v2.xml` 及 `scenes/textures/`。材質為程序生成，無外部素材。保留 Schema 1 的純幾何場景載入。preview.12 發布版會整包替換已下載清單。preview.13 起，部分更新包使用獨立檔名，避免舊版誤裝。控制台依場景 ID 合併清單，只更新同 ID 的項目，保留其他仍存在的場景及各自的 Schema。
 
 ## 本機驗收
 

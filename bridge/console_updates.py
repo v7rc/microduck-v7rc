@@ -66,8 +66,9 @@ def candidates(root, version, releases):
         assets = {asset['name']: asset for asset in release.get('assets', []) if asset.get('state') == 'uploaded'}
         names = {
             'program': f'MicroduckV7RC-{tag.removeprefix("v")}-{platform_suffix()}',
-            'scenes': ('microduck-scenes-v2.zip' if 'microduck-scenes-v2.zip' in assets
-                       else 'microduck-scenes.zip'),
+            # Partial packs must not be offered to clients that replace the entire catalog.
+            'scenes': next((n for n in ('microduck-scenes-merge.zip', 'microduck-scenes-v2.zip')
+                            if n in assets and n + '.sha256' in assets), 'microduck-scenes.zip'),
             'model': 'velstand.onnx',
             'control': 'control-profile.json',
         }
@@ -157,6 +158,18 @@ def install_scenes(root, archive, stage):
     return items
 
 
+def merge_scenes(previous, items, target, schema):
+    # All installed versions share this catalog. Replace only matching IDs.
+    catalog = {}
+    for item in previous.get('items', []):
+        if Path(item['path']).is_file():
+            catalog[item['id']] = {**item, 'schema': item.get('schema', previous.get('schema', 1))}
+    for item in items:
+        catalog[item['id']] = dict(id=item['id'], title=item['title'],
+                                   path=str(target / item['name']), schema=schema)
+    return list(catalog.values())
+
+
 def install(root, kind, asset):
     from io import BytesIO
 
@@ -192,7 +205,7 @@ def install(root, kind, asset):
         if kind in ('model', 'control'):
             receipt['path'] = str(target / payload.name)
         else:
-            receipt['items'] = [dict(id=i['id'], title=i['title'], path=str(target/i['name'])) for i in items]
+            receipt['items'] = merge_scenes(selected(root, 'scenes'), items, target, receipt['schema'])
         atomic_json(base / (kind+'.json'), receipt)
         return '已安裝。下次啟動時套用。'
 

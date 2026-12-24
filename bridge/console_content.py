@@ -50,7 +50,7 @@ def scenes(root):
     result.update({
         item['id']: {'title': item['title'], 'path': Path(item['path'])}
         for item in receipt.get('items', [])
-        if item['id'] != 'living-room-v2' or receipt.get('schema') == 2
+        if item['id'] != 'living-room-v2' or item.get('schema', receipt.get('schema')) == 2
         if (item['id'] not in BUILTIN_SCENES or item['id'] in UPDATABLE_SCENES) and Path(item['path']).is_file()
     })
     return result

@@ -71,7 +71,7 @@ class ScenePacks(unittest.TestCase):
         tag = "v0.1.0-preview.12"
         assets = []
         with tempfile.TemporaryDirectory() as directory:
-            for name in ("microduck-scenes.zip", "microduck-scenes-v2.zip"):
+            for name in ("microduck-scenes.zip", "microduck-scenes-v2.zip", "microduck-scenes-merge.zip"):
                 for path in (name, name + ".sha256"):
                     assets.append(
                         dict(
@@ -100,3 +100,24 @@ class ScenePacks(unittest.TestCase):
                 self.assertEqual(
                     scenes(root)["living-room-v2"]["title"] == "update", schema == 2
                 )
+
+    def test_partial_updates_keep_older_scenes_across_schemas(self):
+        from console_updates import merge_scenes
+        from console_content import content_root
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            base = content_root(root)
+            base.mkdir(parents=True)
+            old = ["grid-maze", "living-room", "living-room-v2"]
+            receipt = {"items": [dict(id=k, title=k, path=__file__) for k in old]}
+            for key, schema in [("living-room-v2", 2), ("grid-maze", 1)]:
+                name = key + ".xml"
+                (base / name).touch()
+                update = [dict(id=key, title=key, name=name)]
+                items = merge_scenes(receipt, update, base, schema)
+                self.assertEqual([item["id"] for item in items], old)
+                receipt = dict(items=items, schema=schema)
+                (base / "scenes.json").write_text(json.dumps(receipt))
+                self.assertEqual(scenes(root)["living-room-v2"]["path"], base / "living-room-v2.xml")
+                self.assertEqual(items[1]["path"], __file__)
