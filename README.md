@@ -4,21 +4,48 @@
 
 透過 V7RC APP，以 Wi-Fi UDP 控制 Microduck 模擬器，並回傳 640×360 頭部相機影像。包含 SRT 四通道橋接、接收 FPS、雙搖桿、連線 IP／Port 與相機送出影格 HUD。
 
+## 下載與安裝
+
+**目前版本: `0.1.0-preview.13`** · [GitHub Release](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.13)
+
+| 平台 | 安裝包 | 校驗檔 |
+| --- | --- | --- |
+| macOS 13+ · Apple Silicon / Intel | [MicroduckV7RC-0.1.0-preview.13-macOS-universal.dmg](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/MicroduckV7RC-0.1.0-preview.13-macOS-universal.dmg) | [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/MicroduckV7RC-0.1.0-preview.13-macOS-universal.dmg.sha256) |
+| Windows 11 x64 · WSL2 Ubuntu | [MicroduckV7RC-0.1.0-preview.13-Windows-x64.exe](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/MicroduckV7RC-0.1.0-preview.13-Windows-x64.exe) | [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/MicroduckV7RC-0.1.0-preview.13-Windows-x64.exe.sha256) |
+
+下載後開啟安裝包，檢查環境並確認安裝；完成後從桌面圖示啟動。Repo 已公開，可直接下載 Release 安裝包，無須登入 GitHub。
+
+Mac 已實測單獨更新擬真客廳 II 後，五個場景都能啟動。Windows 安裝包已通過自動測試，完整 WSL2 安裝及手機操作尚待實機驗證。
+
+## 五個內建場景
+
+從桌面圖示開啟控制台，在「場景」選單選擇下列任一場景，按「啟動」即可。首次使用不必另外下載場景包。
+
+| 場景 | 可以試什麼 |
+| --- | --- |
+| 自由練習 | 在空地測試前進、轉向及搖桿曲線。 |
+| S 型迷宮 | 用頭部相機觀察彎道、死巷與箱子，找出通往終點的路。 |
+| 九乘六格迷宮 | 從白色場地左下角的橘色 START 出發，走到右上角的橘色 END。 |
+| 客廳探索 | 在 4 × 3 公尺的客廳繞過茶几，尋找球、方塊、剪刀和書本。 |
+| 擬真客廳 II | 保留第一版的配置與起點，加入圓角家具、木紋、布料貼圖和燈光，方便比較頭部相機畫面。 |
+
+九乘六格迷宮的牆面中心線間距為 300 mm，牆厚 3 mm、高 400 mm。場地外緣為 2703 × 1803 mm，約 4.87 m²，不含支架與底座。[施工尺寸與牆段座標](docs/microduck/grid-maze-build.md)
+
+### 單獨更新場景
+
+舊版使用者請先將程式更新至 preview.13 或更新版本。停止模擬器，按「檢查更新」，有「場景包」更新時安裝，再重新啟動場景。控制台依場景 ID 合併清單，同 ID 更新、新 ID 加入，其他已安裝的場景會保留。
+
+本次選用的 Schema 2 場景包只含「擬真客廳 II」，內容與 preview.13 內建版相同。可用它驗證獨立更新，不必重裝程式。
+
+[下載場景包](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip) · [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip.sha256)
+
 ## 控制台與操作比較
 
-從桌面圖示開啟控制台。選擇「自由練習」或「S 型迷宮」，再選鍵盤、V7RC APP 或自訂 UDP 控制程式。面板可啟動、停止、回到起點，也會顯示手機連線資訊與即時狀態。碼錶可開始、停止、歸零，時間以 `分:秒.毫秒` 同步顯示在面板和模擬器。
+從桌面圖示開啟控制台。選擇場景，再選鍵盤、V7RC APP 或自訂 UDP 控制程式。面板可啟動、停止、回到起點，也會顯示手機連線資訊與即時狀態。碼錶可開始、停止、歸零，時間以 `分:秒.毫秒` 同步顯示在面板和模擬器。
 
 控制台從 GitHub Releases 查詢程式、場景、ONNX 步態模型和控制設定。支援 Schema 2 的版本可單獨更新控制設定；單軸和斜推使用各自的右轉曲線。
 
 控制台新增「控制曲線」和「步態模型」選單。在同一場景可選內建曲線、線性曲線或先前下載的設定，也可切換相容的 ONNX 模型。選好後按「啟動」或「回到起點」，面板會顯示實際套用的組合。模擬器左下角會顯示程式版號。Mac 和 Windows 安裝器提供繁體中文、簡體中文、英文和日文選擇；安裝器會記住語言選擇。控制台改用獨立的 MuJoCo 內部連接埠，修正這台 Mac 上自由練習啟動後無法穩定轉向的問題。
-
-## 九乘六格迷宮
-
-使用 preview.8 控制台。先停止模擬器，再按「檢查更新」並安裝 preview.10 場景包。從場景選單選「九乘六格迷宮」，然後按「啟動」。
-
-Microduck 從左下角橘色 START 格出發，右上角橘色 END 格是終點。場內地面為白色，左上角已補牆。格距為 300 mm（牆中心線到中心線），牆厚 3 mm、牆高 400 mm。場地外緣為 2703 × 1803 mm，約 4.87 m²，支架與底座另計。
-
-[場景更新](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.10) · [施工尺寸與牆段座標（繁中）](docs/microduck/grid-maze-build.md)
 
 ## 授權與商用
 
@@ -26,19 +53,6 @@ Microduck 從左下角橘色 START 格出發，右上角橘色 END 格是終點�
 - Pollen Robotics 指定的 Microduck STL 網格採 CC BY-NC-SA 4.0。商用這些網格須另取得相應授權，或改用具商用授權的素材。 [LICENSE-MODELS.md](https://github.com/pollen-robotics/microduck_rl/blob/bae39f5900b318f7e87fc485c30a31213cfa14eb/LICENSE-MODELS.md)
 - 安裝時下載的官方 ONNX 策略權重 microduck-policies v8 在上游標示為 Apache-2.0。其他權重依各自的授權。 [microduck-policies v8](https://huggingface.co/pollen-robotics/microduck-policies/tree/v8)
 - 本 Repo 自有整合程式與場景的正式授權尚待決定。第三方授權只適用於各自涵蓋的內容。
-
-## 下載與安裝
-
-**目前版本: `0.1.0-preview.11`** · [GitHub Release](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.11)
-
-| 平台 | 安裝包 | 校驗檔 |
-| --- | --- | --- |
-| macOS 13+ · Apple Silicon / Intel | [MicroduckV7RC-0.1.0-preview.11-macOS-universal.dmg](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.11/MicroduckV7RC-0.1.0-preview.11-macOS-universal.dmg) | [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.11/MicroduckV7RC-0.1.0-preview.11-macOS-universal.dmg.sha256) |
-| Windows 11 x64 · WSL2 Ubuntu | [MicroduckV7RC-0.1.0-preview.11-Windows-x64.exe](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.11/MicroduckV7RC-0.1.0-preview.11-Windows-x64.exe) | [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.11/MicroduckV7RC-0.1.0-preview.11-Windows-x64.exe.sha256) |
-
-下載後開啟安裝包，檢查環境並確認安裝；完成後從桌面圖示啟動。Repo 已公開，可直接下載 Release 安裝包，無須登入 GitHub。
-
-preview.2 已完成 Mac 安裝、桌面啟動及 V7RC 控制與影像驗收。preview.3 的比例控制校正已完成 Mac 模擬器 54 輪量測。Windows 的完整 WSL2 安裝與手機操作仍待實機驗收。
 
 ## 圖形安裝包與桌面啟動
 

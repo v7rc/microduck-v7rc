@@ -167,27 +167,99 @@ VERSION = (ROOT/'packaging/version.txt').read_text().strip()
 RELEASE = f'https://github.com/v7rc/microduck-v7rc/releases/tag/v{VERSION}'
 DOWNLOAD = f'https://github.com/v7rc/microduck-v7rc/releases/download/v{VERSION}'
 RELEASE_TEXT = {
-    'zh-TW': ('目前版本', '平台', '安裝包', '校驗檔', '下載與安裝', '下載後開啟安裝包，檢查環境並確認安裝；完成後從桌面圖示啟動。Repo 已公開，可直接下載 Release 安裝包，無須登入 GitHub。', 'preview.2 已完成 Mac 安裝、桌面啟動及 V7RC 控制與影像驗收。preview.3 的比例控制校正已完成 Mac 模擬器 54 輪量測。Windows 的完整 WSL2 安裝與手機操作仍待實機驗收。'),
-    'zh-CN': ('当前版本', '平台', '安装包', '校验文件', '下载与安装', '下载后打开安装包，检查环境并确认安装；完成后从桌面图标启动。Repo 已公开，可直接下载 Release 安装包，无需登录 GitHub。', 'preview.2 已完成 Mac 安装、桌面启动及 V7RC 控制与影像验收。preview.3 的比例控制校正已完成 Mac 模拟器 54 轮测量。Windows 的完整 WSL2 安装与手机操作仍待实机验收。'),
-    'en': ('Current version', 'Platform', 'Installer', 'Checksum', 'Download and install', 'Open the downloaded installer, check prerequisites and confirm installation. Launch from the desktop icon after setup completes. This repository is public; Release installers can be downloaded without signing in to GitHub.', 'Mac installation, desktop launch, and V7RC control and video were verified on preview.2. The preview.3 drive calibration completed 54 simulator trials on Mac. Full WSL2 installation and phone operation still need validation on a Windows machine.'),
-    'ja': ('現在のバージョン', 'プラットフォーム', 'インストーラー', 'チェックサム', 'ダウンロードと導入', '取得したインストーラーを開き、環境を確認して導入を承認してください。完了後はデスクトップアイコンから起動できます。この Repo は公開されており、GitHub にログインせずに Release のインストーラーを取得できます。', 'preview.2 では Mac での導入、デスクトップ起動、V7RC 制御・映像を確認済みです。preview.3 の走行制御の調整は Mac のシミュレーターで 54 試行を完了しました。Windows の WSL2 導入とスマートフォン操作は実機での確認が必要です。'),
+    'zh-TW': ('目前版本', '平台', '安裝包', '校驗檔', '下載與安裝', '下載後開啟安裝包，檢查環境並確認安裝；完成後從桌面圖示啟動。Repo 已公開，可直接下載 Release 安裝包，無須登入 GitHub。', 'Mac 已實測單獨更新擬真客廳 II 後，五個場景都能啟動。Windows 安裝包已通過自動測試，完整 WSL2 安裝及手機操作尚待實機驗證。'),
+    'zh-CN': ('当前版本', '平台', '安装包', '校验文件', '下载与安装', '下载后打开安装包，检查环境并确认安装；完成后从桌面图标启动。Repo 已公开，可直接下载 Release 安装包，无需登录 GitHub。', 'Mac 实测单独更新拟真客厅 II 后，五个场景均可启动。Windows 安装包已通过自动测试，完整 WSL2 安装和手机操作仍待实机验证。'),
+    'en': ('Current version', 'Platform', 'Installer', 'Checksum', 'Download and install', 'Open the downloaded installer, check prerequisites and confirm installation. Launch from the desktop icon after setup completes. This repository is public; Release installers can be downloaded without signing in to GitHub.', 'All five scenes started on Mac after updating Living Room II separately. The Windows installer passed automated tests. Full WSL2 installation and phone control still need verification on Windows hardware.'),
+    'ja': ('現在のバージョン', 'プラットフォーム', 'インストーラー', 'チェックサム', 'ダウンロードと導入', '取得したインストーラーを開き、環境を確認して導入を承認してください。完了後はデスクトップアイコンから起動できます。この Repo は公開されており、GitHub にログインせずに Release のインストーラーを取得できます。', 'Mac では Living Room II だけを更新した後も、5つのシーンすべてが起動することを確認しました。Windows 版は自動テストに合格しています。WSL2 へのインストールとスマートフォンでの操作は Windows 実機で未検証です。'),
 }
 
 
 CONSOLE_FEATURES = {
-    'zh-TW': ('控制台與操作比較', '從桌面圖示開啟控制台。選擇「自由練習」或「S 型迷宮」，再選鍵盤、V7RC APP 或自訂 UDP 控制程式。面板可啟動、停止、回到起點，也會顯示手機連線資訊與即時狀態。碼錶可開始、停止、歸零，時間以 `分:秒.毫秒` 同步顯示在面板和模擬器。\n\n控制台從 GitHub Releases 查詢程式、場景、ONNX 步態模型和控制設定。支援 Schema 2 的版本可單獨更新控制設定；單軸和斜推使用各自的右轉曲線。\n\n控制台新增「控制曲線」和「步態模型」選單。在同一場景可選內建曲線、線性曲線或先前下載的設定，也可切換相容的 ONNX 模型。選好後按「啟動」或「回到起點」，面板會顯示實際套用的組合。模擬器左下角會顯示程式版號。Mac 和 Windows 安裝器提供繁體中文、簡體中文、英文和日文選擇；安裝器會記住語言選擇。控制台改用獨立的 MuJoCo 內部連接埠，修正這台 Mac 上自由練習啟動後無法穩定轉向的問題。'),
-    'zh-CN': ('控制台与操作对比', '从桌面图标打开控制台，选择自由练习或 S 型迷宫，再使用键盘、V7RC APP 或自定义 UDP 程序控制。面板支持启动、停止、回到起点、连接状态和同步秒表（`分:秒.毫秒`）。程序、场景、ONNX 模型与控制配置通过 GitHub Releases 更新；支持 Schema 2 的版本可单独更新控制配置。\n\n控制台加入了控制曲线和步态模型下拉菜单。选择后按启动或回到起点，可在同一场景对比内置曲线、线性曲线、已下载配置和兼容的 ONNX 模型。模拟器左下角显示程序版本。Mac 和 Windows 安装程序可切换繁体中文、简体中文、英文和日文，并记住选择。控制台改用独立的 MuJoCo 内部端口，解决在受测 Mac 上自由练习启动后转向不稳定的问题。'),
-    'en': ('Console and control comparisons', 'Open the console from the desktop shortcut to choose Free Practice or the S Maze. Use the keyboard, V7RC app, or your own UDP controller. The console can start, stop, and return the simulator to its starting point, show connection status, and display a stopwatch synchronized with the simulator (`mm:ss.mmm`). GitHub Releases supplies updates for the program, scenes, ONNX models, and control profiles. Versions that support Schema 2 can update control profiles independently.\n\nThe console has separate dropdowns for control curves and gait models. Choose the built-in curve, linear response, a downloaded control profile, or a compatible ONNX model, then start or return to the starting point to compare combinations in the same scene. The simulator shows its program version in the bottom left. Both installers let you choose Traditional Chinese, Simplified Chinese, English, or Japanese and remember that choice. The console uses a separate internal MuJoCo port to resolve inconsistent turning on the tested Mac.'),
-    'ja': ('操作パネルと操作感の比較', 'デスクトップのショートカットから操作パネルを開き、自由練習または S 字迷路を選びます。キーボード、V7RC アプリ、自作の UDP プログラムを使えます。起動・停止・スタート地点への復帰、接続状況、シミュレーターと同期するストップウォッチ（`分:秒.ミリ秒`）を利用できます。アプリ、シーン、ONNX モデル、制御設定の更新には GitHub Releases を使用します。Schema 2 対応版では制御設定だけを更新できます。\n\n操作パネルでは、制御カーブと歩行モデルを個別に選べます。内蔵カーブ、線形カーブ、ダウンロードした設定、対応する ONNX モデルを選び、起動またはスタート地点への復帰を押して同じシーンで比較できます。シミュレーターの左下にアプリのバージョンを表示します。Mac と Windows のインストーラーは繁体字中国語、簡体字中国語、英語、日本語に対応し、選択を記憶します。操作パネルの MuJoCo 内部ポートを分け、検証した Mac で自由練習の旋回が不安定になる問題を解消しました。'),
+    'zh-TW': ('控制台與操作比較', '從桌面圖示開啟控制台。選擇場景，再選鍵盤、V7RC APP 或自訂 UDP 控制程式。面板可啟動、停止、回到起點，也會顯示手機連線資訊與即時狀態。碼錶可開始、停止、歸零，時間以 `分:秒.毫秒` 同步顯示在面板和模擬器。\n\n控制台從 GitHub Releases 查詢程式、場景、ONNX 步態模型和控制設定。支援 Schema 2 的版本可單獨更新控制設定；單軸和斜推使用各自的右轉曲線。\n\n控制台新增「控制曲線」和「步態模型」選單。在同一場景可選內建曲線、線性曲線或先前下載的設定，也可切換相容的 ONNX 模型。選好後按「啟動」或「回到起點」，面板會顯示實際套用的組合。模擬器左下角會顯示程式版號。Mac 和 Windows 安裝器提供繁體中文、簡體中文、英文和日文選擇；安裝器會記住語言選擇。控制台改用獨立的 MuJoCo 內部連接埠，修正這台 Mac 上自由練習啟動後無法穩定轉向的問題。'),
+    'zh-CN': ('控制台与操作对比', '从桌面图标打开控制台，选择场景，再使用键盘、V7RC APP 或自定义 UDP 程序控制。面板支持启动、停止、回到起点、连接状态和同步秒表（`分:秒.毫秒`）。程序、场景、ONNX 模型与控制配置通过 GitHub Releases 更新；支持 Schema 2 的版本可单独更新控制配置。\n\n控制台加入了控制曲线和步态模型下拉菜单。选择后按启动或回到起点，可在同一场景对比内置曲线、线性曲线、已下载配置和兼容的 ONNX 模型。模拟器左下角显示程序版本。Mac 和 Windows 安装程序可切换繁体中文、简体中文、英文和日文，并记住选择。控制台改用独立的 MuJoCo 内部端口，解决在受测 Mac 上自由练习启动后转向不稳定的问题。'),
+    'en': ('Console and control comparisons', 'Open the console from the desktop shortcut to choose a scene. Use the keyboard, V7RC app, or your own UDP controller. The console can start, stop, and return the simulator to its starting point, show connection status, and display a stopwatch synchronized with the simulator (`mm:ss.mmm`). GitHub Releases supplies updates for the program, scenes, ONNX models, and control profiles. Versions that support Schema 2 can update control profiles independently.\n\nThe console has separate dropdowns for control curves and gait models. Choose the built-in curve, linear response, a downloaded control profile, or a compatible ONNX model, then start or return to the starting point to compare combinations in the same scene. The simulator shows its program version in the bottom left. Both installers let you choose Traditional Chinese, Simplified Chinese, English, or Japanese and remember that choice. The console uses a separate internal MuJoCo port to resolve inconsistent turning on the tested Mac.'),
+    'ja': ('操作パネルと操作感の比較', 'デスクトップのショートカットから操作パネルを開き、シーンを選びます。キーボード、V7RC アプリ、自作の UDP プログラムを使えます。起動・停止・スタート地点への復帰、接続状況、シミュレーターと同期するストップウォッチ（`分:秒.ミリ秒`）を利用できます。アプリ、シーン、ONNX モデル、制御設定の更新には GitHub Releases を使用します。Schema 2 対応版では制御設定だけを更新できます。\n\n操作パネルでは、制御カーブと歩行モデルを個別に選べます。内蔵カーブ、線形カーブ、ダウンロードした設定、対応する ONNX モデルを選び、起動またはスタート地点への復帰を押して同じシーンで比較できます。シミュレーターの左下にアプリのバージョンを表示します。Mac と Windows のインストーラーは繁体字中国語、簡体字中国語、英語、日本語に対応し、選択を記憶します。操作パネルの MuJoCo 内部ポートを分け、検証した Mac で自由練習の旋回が不安定になる問題を解消しました。'),
 }
 
 
-GRID_MAZE = {
-    'zh-TW': ('九乘六格迷宮', '使用 preview.8 控制台。先停止模擬器，再按「檢查更新」並安裝 preview.10 場景包。從場景選單選「九乘六格迷宮」，然後按「啟動」。\n\nMicroduck 從左下角橘色 START 格出發，右上角橘色 END 格是終點。場內地面為白色，左上角已補牆。格距為 300 mm（牆中心線到中心線），牆厚 3 mm、牆高 400 mm。場地外緣為 2703 × 1803 mm，約 4.87 m²，支架與底座另計。\n\n[場景更新](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.10) · [施工尺寸與牆段座標（繁中）](docs/microduck/grid-maze-build.md)'),
-    'zh-CN': ('九乘六格迷宫', '使用 preview.8 控制台。先停止模拟器，再点击「检查更新」并安装 preview.10 场景包。从场景列表选择「九乘六格迷宫」，然后点击「启动」。\n\nMicroduck 从左下角橙色 START 格出发，右上角橙色 END 格是终点。场地地面为白色，左上角已补墙。格距为 300 mm（按墙体中心线计算），墙厚 3 mm、墙高 400 mm。场地外缘为 2703 × 1803 mm，约 4.87 m²，支架与底座另计。\n\n[场景更新](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.10) · [施工尺寸与墙段坐标（繁体中文）](docs/microduck/grid-maze-build.md)'),
-    'en': ('9 × 6 Grid Maze', 'In the preview.8 console, stop the simulator, check for updates, and install the preview.10 scene pack. Select “9 × 6 Grid Maze” from the scene list and start the simulator.\n\nMicroduck starts in the orange START cell at the lower left. The orange END cell is at the upper right. The floor is white, and the upper-left corner is enclosed. Grid spacing is 300 mm between wall centerlines. Walls are 3 mm thick and 400 mm tall. The outside dimensions are 2703 × 1803 mm (about 4.87 m²), excluding supports and the base.\n\n[Scene update](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.10) · [Build dimensions and wall coordinates (Traditional Chinese)](docs/microduck/grid-maze-build.md)'),
-    'ja': ('9 × 6 グリッド迷路', 'preview.8 の操作パネルでシミュレーターを停止し、更新を確認して preview.10 のシーンパックをインストールします。シーン一覧から「9 × 6 Grid Maze」を選んで起動します。\n\nMicroduck は左下のオレンジ色の START マスから出発し、右上のオレンジ色の END マスを目指します。床は白色で、左上の角は壁で閉じています。マスの間隔は壁の中心線間で 300 mm、壁の厚さは 3 mm、高さは 400 mm です。外寸は 2703 × 1803 mm（約 4.87 m²）で、支持材と台座は別途必要です。\n\n[シーンの更新](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.10) · [製作寸法と壁の座標（繁体字中国語）](docs/microduck/grid-maze-build.md)'),
+# The optional scene pack is published independently of the program.
+SCENE_DOWNLOAD = 'https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip'
+SCENES = {
+    'zh-TW': ('五個內建場景', """從桌面圖示開啟控制台，在「場景」選單選擇下列任一場景，按「啟動」即可。首次使用不必另外下載場景包。
+
+| 場景 | 可以試什麼 |
+| --- | --- |
+| 自由練習 | 在空地測試前進、轉向及搖桿曲線。 |
+| S 型迷宮 | 用頭部相機觀察彎道、死巷與箱子，找出通往終點的路。 |
+| 九乘六格迷宮 | 從白色場地左下角的橘色 START 出發，走到右上角的橘色 END。 |
+| 客廳探索 | 在 4 × 3 公尺的客廳繞過茶几，尋找球、方塊、剪刀和書本。 |
+| 擬真客廳 II | 保留第一版的配置與起點，加入圓角家具、木紋、布料貼圖和燈光，方便比較頭部相機畫面。 |
+
+九乘六格迷宮的牆面中心線間距為 300 mm，牆厚 3 mm、高 400 mm。場地外緣為 2703 × 1803 mm，約 4.87 m²，不含支架與底座。[施工尺寸與牆段座標](docs/microduck/grid-maze-build.md)
+
+### 單獨更新場景
+
+舊版使用者請先將程式更新至 preview.13 或更新版本。停止模擬器，按「檢查更新」，有「場景包」更新時安裝，再重新啟動場景。控制台依場景 ID 合併清單，同 ID 更新、新 ID 加入，其他已安裝的場景會保留。
+
+本次選用的 Schema 2 場景包只含「擬真客廳 II」，內容與 preview.13 內建版相同。可用它驗證獨立更新，不必重裝程式。""", '下載場景包'),
+    'zh-CN': ('五个内置场景', """从桌面图标打开控制台，在“场景”菜单中选择以下任一场景，点击“启动”即可。首次使用无需另行下载场景包。
+
+| 场景 | 可以尝试的操作 |
+| --- | --- |
+| 自由练习 | 在空地上测试前进、转向和摇杆曲线。 |
+| S 型迷宫 | 用头部相机观察弯道、死胡同和箱子，找到通往终点的路。 |
+| 九乘六格迷宫 | 从白色场地左下角的橙色 START 出发，走到右上角的橙色 END。 |
+| 客厅探索 | 在 4 × 3 米的客厅里绕过茶几，寻找球、方块、剪刀和书本。 |
+| 拟真客厅 II | 保留第一版的布局和起点，加入圆角家具、木纹、织物贴图和灯光，方便对比头部相机画面。 |
+
+九乘六格迷宫的墙体中心线间距为 300 mm，墙厚 3 mm、高 400 mm。场地外沿尺寸为 2703 × 1803 mm，约 4.87 m²，不含支架和底座。[施工尺寸与墙段坐标（繁体中文）](docs/microduck/grid-maze-build.md)
+
+### 单独更新场景
+
+旧版用户请先将程序更新至 preview.13 或更高版本。停止模拟器，点击“检查更新”，如有“场景包”更新则安装，再重新启动场景。控制台按场景 ID 合并列表，更新同名 ID 的场景，添加新 ID 的场景，保留其他已安装的场景。
+
+本次可选的 Schema 2 场景包仅含“拟真客厅 II”，内容与 preview.13 内置版相同。可用它验证独立更新，无需重装程序。""", '下载场景包'),
+    'en': ('Five built-in scenes', """Open the console from the desktop shortcut, select a scene, and click **Start**. All five scenes work without a separate scene download.
+
+| Scene | What to try |
+| --- | --- |
+| Free practice | Test forward motion, turns, and joystick curves in an open area. |
+| S maze | Use the head camera to navigate bends, avoid boxes, and back out of dead ends. |
+| 9 × 6 Grid Maze | Cross the white floor from the orange START cell at bottom left to the orange END cell at top right. |
+| Living Room | Walk around the coffee table in a 4 × 3 m room and look for balls, blocks, scissors, and books. |
+| Living Room II | Compare the same layout and starting position with rounded furniture, wood grain, fabric textures, and new lighting in the head camera view. |
+
+The grid maze has a 300 mm pitch measured between wall centerlines. Walls are 3 mm thick and 400 mm high. The outer footprint is 2703 × 1803 mm (about 4.87 m²), excluding supports and bases. [Dimensions and wall coordinates (Traditional Chinese)](docs/microduck/grid-maze-build.md)
+
+### Update scenes separately
+
+Upgrade the program to preview.13 or later first. Stop the simulator, click **Check for updates**, install the scene pack if offered, and restart the scene. The console matches scenes by ID. It updates matching scenes, adds new ones, and keeps other installed scenes.
+
+The optional Schema 2 pack contains only Living Room II, identical to the version bundled with preview.13. You can use it to test a scene update without reinstalling the program.""", 'Download scene pack'),
+    'ja': ('標準搭載の5つのシーン', """デスクトップのショートカットから操作パネルを開き、シーンを選んで「起動」を押します。初回はシーンパックを別途ダウンロードする必要はありません。
+
+| シーン | 試せること |
+| --- | --- |
+| 自由練習（Free practice） | 広い場所で前進、旋回、ジョイスティックの制御カーブを試せます。 |
+| S 字迷路（S maze） | 頭部カメラで曲がり角や行き止まりを確認し、箱を避けてゴールを目指します。 |
+| 9 × 6 グリッド迷路（9 × 6 Grid Maze） | 白い床の左下にあるオレンジ色の START から、右上の END まで進みます。 |
+| リビングルーム（Living Room） | 4 × 3 m の部屋でローテーブルを回り込み、ボール、積み木、はさみ、本を探します。 |
+| リビングルーム II（Living Room II） | 家具の配置と開始位置は初代と同じです。角を丸めた家具、木目、布地の質感、照明の違いを頭部カメラで比較できます。 |
+
+グリッド迷路の壁の中心線間隔は 300 mm、壁の厚さは 3 mm、高さは 400 mm です。外寸は支柱と台座を除いて 2703 × 1803 mm（約 4.87 m²）です。[製作寸法と壁の座標（繁体字中国語）](docs/microduck/grid-maze-build.md)
+
+### シーンだけを更新する
+
+旧版をお使いの場合は、先にプログラムを preview.13 以降に更新してください。シミュレーターを停止し、「更新を確認」を押します。シーンパックの更新があればインストールし、シーンを起動し直します。同じ ID のシーンは更新され、新しい ID のシーンは追加されます。ほかのシーンはそのまま残ります。
+
+今回の任意の Schema 2 パックには、preview.13 に同梱されたものと同じ Living Room II だけが入っています。プログラムを再インストールせずにシーンの更新を試せます。""", 'シーンパックをダウンロード'),
 }
+
+
+def scene_section(lang):
+    title, body, label = SCENES[lang]
+    links = f'[{label}]({SCENE_DOWNLOAD}) · [SHA256]({SCENE_DOWNLOAD}.sha256)'
+    return md_block(title, body + '\n\n' + links)
 
 
 LICENSE_SOURCES = {
@@ -272,10 +344,10 @@ def main():
         readme='README.md' if lang=='zh-TW' else f'README.{lang}.md'
         nav=' | '.join(f'[{NAMES[k]}]({"README.md" if k=="zh-TW" else "README."+k+".md"})' for k in LANGS)
         text=f'# {t["title"]}\n\n{nav}\n\n{t["overview"]}\n\n'
-        text+=md_block(*CONSOLE_FEATURES[lang])
-        text+=md_block(*GRID_MAZE[lang])
-        text+=licensing_section(lang)
         text+=md_block(RELEASE_TEXT[lang][4],release_downloads(lang))
+        text+=scene_section(lang)
+        text+=md_block(*CONSOLE_FEATURES[lang])
+        text+=licensing_section(lang)
         text+=md_block(PACKAGE_GUIDE[lang][0],PACKAGE_GUIDE[lang][1])
         text+=md_block(t['support'],t['status'])+md_block(t['quick'],t['fresh'],START)
         text+=t['two']+'\n\n```sh\n'+BRIDGE+'\n```\n\n'+md_block(t['settings'],t['ip']+'\n\n'+t['channels'])+md_block(t['structure'],t['deps'])+md_block(t['limits'],t['limittext'])

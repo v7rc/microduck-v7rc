@@ -4,19 +4,46 @@
 
 Control the Microduck simulator with the V7RC app over Wi-Fi UDP and stream its 640×360 head camera. Includes a four-channel SRT bridge and an overlay showing input FPS, two joysticks, connection addresses, and camera frame counts.
 
+## Download and install
+
+**Current version: `0.1.0-preview.13`** · [GitHub Release](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.13)
+
+| Platform | Installer | Checksum |
+| --- | --- | --- |
+| macOS 13+ · Apple Silicon / Intel | [MicroduckV7RC-0.1.0-preview.13-macOS-universal.dmg](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/MicroduckV7RC-0.1.0-preview.13-macOS-universal.dmg) | [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/MicroduckV7RC-0.1.0-preview.13-macOS-universal.dmg.sha256) |
+| Windows 11 x64 · WSL2 Ubuntu | [MicroduckV7RC-0.1.0-preview.13-Windows-x64.exe](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/MicroduckV7RC-0.1.0-preview.13-Windows-x64.exe) | [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/MicroduckV7RC-0.1.0-preview.13-Windows-x64.exe.sha256) |
+
+Open the downloaded installer, check prerequisites and confirm installation. Launch from the desktop icon after setup completes. This repository is public; Release installers can be downloaded without signing in to GitHub.
+
+All five scenes started on Mac after updating Living Room II separately. The Windows installer passed automated tests. Full WSL2 installation and phone control still need verification on Windows hardware.
+
+## Five built-in scenes
+
+Open the console from the desktop shortcut, select a scene, and click **Start**. All five scenes work without a separate scene download.
+
+| Scene | What to try |
+| --- | --- |
+| Free practice | Test forward motion, turns, and joystick curves in an open area. |
+| S maze | Use the head camera to navigate bends, avoid boxes, and back out of dead ends. |
+| 9 × 6 Grid Maze | Cross the white floor from the orange START cell at bottom left to the orange END cell at top right. |
+| Living Room | Walk around the coffee table in a 4 × 3 m room and look for balls, blocks, scissors, and books. |
+| Living Room II | Compare the same layout and starting position with rounded furniture, wood grain, fabric textures, and new lighting in the head camera view. |
+
+The grid maze has a 300 mm pitch measured between wall centerlines. Walls are 3 mm thick and 400 mm high. The outer footprint is 2703 × 1803 mm (about 4.87 m²), excluding supports and bases. [Dimensions and wall coordinates (Traditional Chinese)](docs/microduck/grid-maze-build.md)
+
+### Update scenes separately
+
+Upgrade the program to preview.13 or later first. Stop the simulator, click **Check for updates**, install the scene pack if offered, and restart the scene. The console matches scenes by ID. It updates matching scenes, adds new ones, and keeps other installed scenes.
+
+The optional Schema 2 pack contains only Living Room II, identical to the version bundled with preview.13. You can use it to test a scene update without reinstalling the program.
+
+[Download scene pack](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip) · [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip.sha256)
+
 ## Console and control comparisons
 
-Open the console from the desktop shortcut to choose Free Practice or the S Maze. Use the keyboard, V7RC app, or your own UDP controller. The console can start, stop, and return the simulator to its starting point, show connection status, and display a stopwatch synchronized with the simulator (`mm:ss.mmm`). GitHub Releases supplies updates for the program, scenes, ONNX models, and control profiles. Versions that support Schema 2 can update control profiles independently.
+Open the console from the desktop shortcut to choose a scene. Use the keyboard, V7RC app, or your own UDP controller. The console can start, stop, and return the simulator to its starting point, show connection status, and display a stopwatch synchronized with the simulator (`mm:ss.mmm`). GitHub Releases supplies updates for the program, scenes, ONNX models, and control profiles. Versions that support Schema 2 can update control profiles independently.
 
 The console has separate dropdowns for control curves and gait models. Choose the built-in curve, linear response, a downloaded control profile, or a compatible ONNX model, then start or return to the starting point to compare combinations in the same scene. The simulator shows its program version in the bottom left. Both installers let you choose Traditional Chinese, Simplified Chinese, English, or Japanese and remember that choice. The console uses a separate internal MuJoCo port to resolve inconsistent turning on the tested Mac.
-
-## 9 × 6 Grid Maze
-
-In the preview.8 console, stop the simulator, check for updates, and install the preview.10 scene pack. Select “9 × 6 Grid Maze” from the scene list and start the simulator.
-
-Microduck starts in the orange START cell at the lower left. The orange END cell is at the upper right. The floor is white, and the upper-left corner is enclosed. Grid spacing is 300 mm between wall centerlines. Walls are 3 mm thick and 400 mm tall. The outside dimensions are 2703 × 1803 mm (about 4.87 m²), excluding supports and the base.
-
-[Scene update](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.10) · [Build dimensions and wall coordinates (Traditional Chinese)](docs/microduck/grid-maze-build.md)
 
 ## Licensing and commercial use
 
@@ -24,19 +51,6 @@ Microduck starts in the orange START cell at the lower left. The orange END cell
 - The Microduck STL meshes identified by Pollen Robotics use CC BY-NC-SA 4.0. Obtain separate permission to use those meshes commercially, or use assets licensed for commercial use. [LICENSE-MODELS.md](https://github.com/pollen-robotics/microduck_rl/blob/bae39f5900b318f7e87fc485c30a31213cfa14eb/LICENSE-MODELS.md)
 - The official ONNX policy weights downloaded at setup, microduck-policies v8, are labeled Apache-2.0 upstream. Other weights follow their own license terms. [microduck-policies v8](https://huggingface.co/pollen-robotics/microduck-policies/tree/v8)
 - A formal license for this repository’s original integration code and scenes is pending. Third-party licenses apply to the material each license covers.
-
-## Download and install
-
-**Current version: `0.1.0-preview.11`** · [GitHub Release](https://github.com/v7rc/microduck-v7rc/releases/tag/v0.1.0-preview.11)
-
-| Platform | Installer | Checksum |
-| --- | --- | --- |
-| macOS 13+ · Apple Silicon / Intel | [MicroduckV7RC-0.1.0-preview.11-macOS-universal.dmg](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.11/MicroduckV7RC-0.1.0-preview.11-macOS-universal.dmg) | [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.11/MicroduckV7RC-0.1.0-preview.11-macOS-universal.dmg.sha256) |
-| Windows 11 x64 · WSL2 Ubuntu | [MicroduckV7RC-0.1.0-preview.11-Windows-x64.exe](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.11/MicroduckV7RC-0.1.0-preview.11-Windows-x64.exe) | [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.11/MicroduckV7RC-0.1.0-preview.11-Windows-x64.exe.sha256) |
-
-Open the downloaded installer, check prerequisites and confirm installation. Launch from the desktop icon after setup completes. This repository is public; Release installers can be downloaded without signing in to GitHub.
-
-Mac installation, desktop launch, and V7RC control and video were verified on preview.2. The preview.3 drive calibration completed 54 simulator trials on Mac. Full WSL2 installation and phone operation still need validation on a Windows machine.
 
 ## Graphical installers and desktop launcher
 
