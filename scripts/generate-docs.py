@@ -256,10 +256,40 @@ The optional Schema 2 pack contains only Living Room II, identical to the versio
 }
 
 
+PREVIEW_IDS = ('free', 'maze', 'grid-maze', 'living-room', 'living-room-v2')
+PREVIEW_TEXT = {
+    'zh-TW': ('場景預覽', '模擬器視窗', 'Microduck 頭部相機',
+              '左圖是 MuJoCo 視窗截圖，右圖是同一場景透過 UDP 收到的 640 × 360 影像。點選圖片可放大。截圖中的 192.0.2.1 是範例位址，手機連線請使用自己模擬器顯示的 IP。'),
+    'zh-CN': ('场景预览', '模拟器窗口', 'Microduck 头部相机',
+              '左图是 MuJoCo 窗口截图，右图是同一场景通过 UDP 收到的 640 × 360 图像。点击图片可放大。截图中的 192.0.2.1 是示例地址，手机连接时请使用自己的模拟器显示的 IP。'),
+    'en': ('Scene previews', 'Simulator window', 'Microduck head camera',
+           'Each pair shows the MuJoCo window on the left and a 640 × 360 frame received over UDP on the right. Click an image to enlarge it. The screenshots use 192.0.2.1 as an example. Connect your phone to the IP shown in your own simulator.'),
+    'ja': ('シーンのプレビュー', 'シミュレーター画面', 'Microduck の頭部カメラ',
+           '左は MuJoCo の画面、右は同じシーンで UDP 経由で受信した 640 × 360 の映像です。画像をクリックすると拡大できます。画面の 192.0.2.1 は表示例です。スマートフォンにはご自身のシミュレーターに表示された IP アドレスを入力してください。'),
+}
+
+
+def scene_previews(lang, body):
+    title, simulator, camera, intro = PREVIEW_TEXT[lang]
+    names = [line.split('|')[1].strip() for line in body.splitlines() if line.startswith('| ')][2:]
+    if len(names) != len(PREVIEW_IDS):
+        raise ValueError(f'Check the scene list for {lang}')
+    rows = [f'### {title}', '', intro, '', f'| {simulator} | {camera} |', '| --- | --- |']
+    for key, name in zip(PREVIEW_IDS, names):
+        cells = []
+        for kind, label in [('sim', simulator), ('head', camera)]:
+            path = f'docs/images/scenes/{key}-{kind}.jpg'
+            if not (ROOT / path).is_file():
+                raise FileNotFoundError(path)
+            cells.append(f'[![{name} · {label}]({path})]({path})')
+        rows.append(f'| **{name}**<br>{cells[0]} | **{name}**<br>{cells[1]} |')
+    return '\n'.join(rows)
+
+
 def scene_section(lang):
     title, body, label = SCENES[lang]
     links = f'[{label}]({SCENE_DOWNLOAD}) · [SHA256]({SCENE_DOWNLOAD}.sha256)'
-    return md_block(title, body + '\n\n' + links)
+    return md_block(title, body + '\n\n' + links + '\n\n' + scene_previews(lang, body))
 
 
 LICENSE_SOURCES = {

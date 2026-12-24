@@ -39,6 +39,18 @@ Mac では Living Room II だけを更新した後も、5つのシーンすべ�
 
 [シーンパックをダウンロード](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip) · [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip.sha256)
 
+### シーンのプレビュー
+
+左は MuJoCo の画面、右は同じシーンで UDP 経由で受信した 640 × 360 の映像です。画像をクリックすると拡大できます。画面の 192.0.2.1 は表示例です。スマートフォンにはご自身のシミュレーターに表示された IP アドレスを入力してください。
+
+| シミュレーター画面 | Microduck の頭部カメラ |
+| --- | --- |
+| **自由練習（Free practice）**<br>[![自由練習（Free practice） · シミュレーター画面](docs/images/scenes/free-sim.jpg)](docs/images/scenes/free-sim.jpg) | **自由練習（Free practice）**<br>[![自由練習（Free practice） · Microduck の頭部カメラ](docs/images/scenes/free-head.jpg)](docs/images/scenes/free-head.jpg) |
+| **S 字迷路（S maze）**<br>[![S 字迷路（S maze） · シミュレーター画面](docs/images/scenes/maze-sim.jpg)](docs/images/scenes/maze-sim.jpg) | **S 字迷路（S maze）**<br>[![S 字迷路（S maze） · Microduck の頭部カメラ](docs/images/scenes/maze-head.jpg)](docs/images/scenes/maze-head.jpg) |
+| **9 × 6 グリッド迷路（9 × 6 Grid Maze）**<br>[![9 × 6 グリッド迷路（9 × 6 Grid Maze） · シミュレーター画面](docs/images/scenes/grid-maze-sim.jpg)](docs/images/scenes/grid-maze-sim.jpg) | **9 × 6 グリッド迷路（9 × 6 Grid Maze）**<br>[![9 × 6 グリッド迷路（9 × 6 Grid Maze） · Microduck の頭部カメラ](docs/images/scenes/grid-maze-head.jpg)](docs/images/scenes/grid-maze-head.jpg) |
+| **リビングルーム（Living Room）**<br>[![リビングルーム（Living Room） · シミュレーター画面](docs/images/scenes/living-room-sim.jpg)](docs/images/scenes/living-room-sim.jpg) | **リビングルーム（Living Room）**<br>[![リビングルーム（Living Room） · Microduck の頭部カメラ](docs/images/scenes/living-room-head.jpg)](docs/images/scenes/living-room-head.jpg) |
+| **リビングルーム II（Living Room II）**<br>[![リビングルーム II（Living Room II） · シミュレーター画面](docs/images/scenes/living-room-v2-sim.jpg)](docs/images/scenes/living-room-v2-sim.jpg) | **リビングルーム II（Living Room II）**<br>[![リビングルーム II（Living Room II） · Microduck の頭部カメラ](docs/images/scenes/living-room-v2-head.jpg)](docs/images/scenes/living-room-v2-head.jpg) |
+
 ## 操作パネルと操作感の比較
 
 デスクトップのショートカットから操作パネルを開き、シーンを選びます。キーボード、V7RC アプリ、自作の UDP プログラムを使えます。起動・停止・スタート地点への復帰、接続状況、シミュレーターと同期するストップウォッチ（`分:秒.ミリ秒`）を利用できます。アプリ、シーン、ONNX モデル、制御設定の更新には GitHub Releases を使用します。Schema 2 対応版では制御設定だけを更新できます。

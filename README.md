@@ -39,6 +39,18 @@ Mac 已實測單獨更新擬真客廳 II 後，五個場景都能啟動。Window
 
 [下載場景包](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip) · [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip.sha256)
 
+### 場景預覽
+
+左圖是 MuJoCo 視窗截圖，右圖是同一場景透過 UDP 收到的 640 × 360 影像。點選圖片可放大。截圖中的 192.0.2.1 是範例位址，手機連線請使用自己模擬器顯示的 IP。
+
+| 模擬器視窗 | Microduck 頭部相機 |
+| --- | --- |
+| **自由練習**<br>[![自由練習 · 模擬器視窗](docs/images/scenes/free-sim.jpg)](docs/images/scenes/free-sim.jpg) | **自由練習**<br>[![自由練習 · Microduck 頭部相機](docs/images/scenes/free-head.jpg)](docs/images/scenes/free-head.jpg) |
+| **S 型迷宮**<br>[![S 型迷宮 · 模擬器視窗](docs/images/scenes/maze-sim.jpg)](docs/images/scenes/maze-sim.jpg) | **S 型迷宮**<br>[![S 型迷宮 · Microduck 頭部相機](docs/images/scenes/maze-head.jpg)](docs/images/scenes/maze-head.jpg) |
+| **九乘六格迷宮**<br>[![九乘六格迷宮 · 模擬器視窗](docs/images/scenes/grid-maze-sim.jpg)](docs/images/scenes/grid-maze-sim.jpg) | **九乘六格迷宮**<br>[![九乘六格迷宮 · Microduck 頭部相機](docs/images/scenes/grid-maze-head.jpg)](docs/images/scenes/grid-maze-head.jpg) |
+| **客廳探索**<br>[![客廳探索 · 模擬器視窗](docs/images/scenes/living-room-sim.jpg)](docs/images/scenes/living-room-sim.jpg) | **客廳探索**<br>[![客廳探索 · Microduck 頭部相機](docs/images/scenes/living-room-head.jpg)](docs/images/scenes/living-room-head.jpg) |
+| **擬真客廳 II**<br>[![擬真客廳 II · 模擬器視窗](docs/images/scenes/living-room-v2-sim.jpg)](docs/images/scenes/living-room-v2-sim.jpg) | **擬真客廳 II**<br>[![擬真客廳 II · Microduck 頭部相機](docs/images/scenes/living-room-v2-head.jpg)](docs/images/scenes/living-room-v2-head.jpg) |
+
 ## 控制台與操作比較
 
 從桌面圖示開啟控制台。選擇場景，再選鍵盤、V7RC APP 或自訂 UDP 控制程式。面板可啟動、停止、回到起點，也會顯示手機連線資訊與即時狀態。碼錶可開始、停止、歸零，時間以 `分:秒.毫秒` 同步顯示在面板和模擬器。

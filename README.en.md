@@ -39,6 +39,18 @@ The optional Schema 2 pack contains only Living Room II, identical to the versio
 
 [Download scene pack](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip) · [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip.sha256)
 
+### Scene previews
+
+Each pair shows the MuJoCo window on the left and a 640 × 360 frame received over UDP on the right. Click an image to enlarge it. The screenshots use 192.0.2.1 as an example. Connect your phone to the IP shown in your own simulator.
+
+| Simulator window | Microduck head camera |
+| --- | --- |
+| **Free practice**<br>[![Free practice · Simulator window](docs/images/scenes/free-sim.jpg)](docs/images/scenes/free-sim.jpg) | **Free practice**<br>[![Free practice · Microduck head camera](docs/images/scenes/free-head.jpg)](docs/images/scenes/free-head.jpg) |
+| **S maze**<br>[![S maze · Simulator window](docs/images/scenes/maze-sim.jpg)](docs/images/scenes/maze-sim.jpg) | **S maze**<br>[![S maze · Microduck head camera](docs/images/scenes/maze-head.jpg)](docs/images/scenes/maze-head.jpg) |
+| **9 × 6 Grid Maze**<br>[![9 × 6 Grid Maze · Simulator window](docs/images/scenes/grid-maze-sim.jpg)](docs/images/scenes/grid-maze-sim.jpg) | **9 × 6 Grid Maze**<br>[![9 × 6 Grid Maze · Microduck head camera](docs/images/scenes/grid-maze-head.jpg)](docs/images/scenes/grid-maze-head.jpg) |
+| **Living Room**<br>[![Living Room · Simulator window](docs/images/scenes/living-room-sim.jpg)](docs/images/scenes/living-room-sim.jpg) | **Living Room**<br>[![Living Room · Microduck head camera](docs/images/scenes/living-room-head.jpg)](docs/images/scenes/living-room-head.jpg) |
+| **Living Room II**<br>[![Living Room II · Simulator window](docs/images/scenes/living-room-v2-sim.jpg)](docs/images/scenes/living-room-v2-sim.jpg) | **Living Room II**<br>[![Living Room II · Microduck head camera](docs/images/scenes/living-room-v2-head.jpg)](docs/images/scenes/living-room-v2-head.jpg) |
+
 ## Console and control comparisons
 
 Open the console from the desktop shortcut to choose a scene. Use the keyboard, V7RC app, or your own UDP controller. The console can start, stop, and return the simulator to its starting point, show connection status, and display a stopwatch synchronized with the simulator (`mm:ss.mmm`). GitHub Releases supplies updates for the program, scenes, ONNX models, and control profiles. Versions that support Schema 2 can update control profiles independently.

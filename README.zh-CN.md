@@ -39,6 +39,18 @@ Mac 实测单独更新拟真客厅 II 后，五个场景均可启动。Windows �
 
 [下载场景包](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip) · [SHA256](https://github.com/v7rc/microduck-v7rc/releases/download/v0.1.0-preview.13/microduck-scenes-merge.zip.sha256)
 
+### 场景预览
+
+左图是 MuJoCo 窗口截图，右图是同一场景通过 UDP 收到的 640 × 360 图像。点击图片可放大。截图中的 192.0.2.1 是示例地址，手机连接时请使用自己的模拟器显示的 IP。
+
+| 模拟器窗口 | Microduck 头部相机 |
+| --- | --- |
+| **自由练习**<br>[![自由练习 · 模拟器窗口](docs/images/scenes/free-sim.jpg)](docs/images/scenes/free-sim.jpg) | **自由练习**<br>[![自由练习 · Microduck 头部相机](docs/images/scenes/free-head.jpg)](docs/images/scenes/free-head.jpg) |
+| **S 型迷宫**<br>[![S 型迷宫 · 模拟器窗口](docs/images/scenes/maze-sim.jpg)](docs/images/scenes/maze-sim.jpg) | **S 型迷宫**<br>[![S 型迷宫 · Microduck 头部相机](docs/images/scenes/maze-head.jpg)](docs/images/scenes/maze-head.jpg) |
+| **九乘六格迷宫**<br>[![九乘六格迷宫 · 模拟器窗口](docs/images/scenes/grid-maze-sim.jpg)](docs/images/scenes/grid-maze-sim.jpg) | **九乘六格迷宫**<br>[![九乘六格迷宫 · Microduck 头部相机](docs/images/scenes/grid-maze-head.jpg)](docs/images/scenes/grid-maze-head.jpg) |
+| **客厅探索**<br>[![客厅探索 · 模拟器窗口](docs/images/scenes/living-room-sim.jpg)](docs/images/scenes/living-room-sim.jpg) | **客厅探索**<br>[![客厅探索 · Microduck 头部相机](docs/images/scenes/living-room-head.jpg)](docs/images/scenes/living-room-head.jpg) |
+| **拟真客厅 II**<br>[![拟真客厅 II · 模拟器窗口](docs/images/scenes/living-room-v2-sim.jpg)](docs/images/scenes/living-room-v2-sim.jpg) | **拟真客厅 II**<br>[![拟真客厅 II · Microduck 头部相机](docs/images/scenes/living-room-v2-head.jpg)](docs/images/scenes/living-room-v2-head.jpg) |
+
 ## 控制台与操作对比
 
 从桌面图标打开控制台，选择场景，再使用键盘、V7RC APP 或自定义 UDP 程序控制。面板支持启动、停止、回到起点、连接状态和同步秒表（`分:秒.毫秒`）。程序、场景、ONNX 模型与控制配置通过 GitHub Releases 更新；支持 Schema 2 的版本可单独更新控制配置。
